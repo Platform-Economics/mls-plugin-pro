@@ -1,4 +1,10 @@
-import { handleRequest, safeMemberKey, safeTerm, sha256Hex } from "./index.ts";
+import {
+  handleRequest,
+  restPath,
+  safeMemberKey,
+  safeTerm,
+  sha256Hex,
+} from "./index.ts";
 
 const KEY = "test-association-key";
 Deno.env.set("ASSOCIATION_MCP_API_KEY_SHA256", await sha256Hex(KEY));
@@ -80,4 +86,39 @@ Deno.test("rejects unsafe tools/call arguments before DB access", async () => {
   if (body.error?.code !== -32602) {
     throw new Error("unsafe key was not rejected");
   }
+});
+
+function get(path: string, key = KEY): Promise<Response> {
+  return handleRequest(
+    new Request(`http://localhost${path}`, {
+      method: "GET",
+      headers: key ? { authorization: `Bearer ${key}` } : {},
+    }),
+  );
+}
+
+Deno.test("maps the Supabase function path to REST", () => {
+  if (
+    restPath("/functions/v1/association-mcp/api/members") !== "/api/members"
+  ) {
+    throw new Error("function path was not mapped");
+  }
+  if (restPath("/api/members") !== "/api/members") {
+    throw new Error("raw path was not mapped");
+  }
+  if (restPath("/functions/v1/association-mcp") !== null) {
+    throw new Error("non-api path was mapped");
+  }
+});
+
+Deno.test("REST health and auth behave", async () => {
+  const health = await get("/api/health");
+  if (health.status !== 200) throw new Error(`health ${health.status}`);
+  const denied = await get("/api/members?q=Michael", "");
+  if (denied.status !== 401) throw new Error(`unauthorized ${denied.status}`);
+});
+
+Deno.test("REST rejects unsafe member ids before DB access", async () => {
+  const response = await get("/api/members/x%26select%3Dmember_email");
+  if (response.status !== 400) throw new Error(`unsafe id ${response.status}`);
 });

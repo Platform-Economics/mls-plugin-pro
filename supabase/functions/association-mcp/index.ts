@@ -363,6 +363,100 @@ async function dispatch(raw: unknown): Promise<JsonRpcReply | null> {
   }
 }
 
+/** Accept both the raw function path and the Supabase `/functions/v1/<slug>/api/...` path. */
+export function restPath(pathname: string): string | null {
+  const marker = "/api/";
+  const index = pathname.indexOf(marker);
+  return index >= 0 ? pathname.slice(index) : null;
+}
+
+function restError(status: number, code: string, message: string): Response {
+  return jsonResponse({ error: { code, message } }, status);
+}
+
+async function restAuth(request: Request): Promise<Response | null> {
+  const auth = await authorized(request);
+  if (auth === "unconfigured") {
+    return restError(
+      503,
+      "server_unavailable",
+      "server API key is not configured",
+    );
+  }
+  if (auth !== "ok") return restError(401, "unauthorized", "unauthorized");
+  return null;
+}
+
+async function handleRest(request: Request, path: string): Promise<Response> {
+  const denied = await restAuth(request);
+  if (denied) return denied;
+  if (request.method !== "GET") {
+    return restError(405, "method_not_allowed", "only GET is supported");
+  }
+  if (path === "/api/health") {
+    return jsonResponse({
+      ok: true,
+      service: "association-member-directory",
+      version: SERVER_VERSION,
+    }, 200);
+  }
+
+  const url = new URL(request.url);
+  if (path === "/api/members") {
+    const q = url.searchParams.get("q");
+    if (!q) return restError(400, "invalid_request", "q is required");
+    const office = url.searchParams.has("office")
+      ? url.searchParams.get("office") ?? ""
+      : undefined;
+    const rawLimit = url.searchParams.get("limit");
+    const limit = rawLimit === null ? 10 : Number(rawLimit);
+    if (!Number.isInteger(limit) || limit < 1 || limit > MAX_LIMIT) {
+      return restError(
+        400,
+        "invalid_request",
+        `limit must be an integer 1-${MAX_LIMIT}`,
+      );
+    }
+    try {
+      const members = await searchMembers({ q, office, limit });
+      return jsonResponse({ members, count: members.length }, 200);
+    } catch (error) {
+      const code = error instanceof Error ? error.message : "";
+      if (code === "INVALID_QUERY" || code === "INVALID_OFFICE") {
+        return restError(400, "invalid_request", "invalid member search input");
+      }
+      console.error("association-rest member search failure", code);
+      return restError(
+        503,
+        "directory_unavailable",
+        "member directory is unavailable",
+      );
+    }
+  }
+
+  const match = path.match(/^\/api\/members\/([^/]+)$/);
+  if (match) {
+    try {
+      const member = await getMember(decodeURIComponent(match[1]));
+      if (!member) return restError(404, "not_found", "member not found");
+      return jsonResponse({ member }, 200);
+    } catch (error) {
+      const code = error instanceof Error ? error.message : "";
+      if (code === "INVALID_MEMBER_ID") {
+        return restError(400, "invalid_request", "invalid member_id");
+      }
+      console.error("association-rest member lookup failure", code);
+      return restError(
+        503,
+        "directory_unavailable",
+        "member directory is unavailable",
+      );
+    }
+  }
+
+  return restError(404, "not_found", "route not found");
+}
+
 function jsonResponse(
   body: unknown,
   status: number,
@@ -376,6 +470,10 @@ function jsonResponse(
 }
 
 export async function handleRequest(request: Request): Promise<Response> {
+  const apiPath = restPath(new URL(request.url).pathname);
+  if (request.method === "GET" && apiPath) {
+    return await handleRest(request, apiPath);
+  }
   if (request.method !== "POST") {
     return jsonResponse(
       failure(null, ERROR_CODES.invalidRequest, "only POST is supported"),

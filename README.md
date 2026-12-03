@@ -44,3 +44,4 @@ plugins/<agentId>/<id>/      generated plugin: merged MCP servers and tools
 - [Plugin generation](docs/GENERATION.md) — the merge rules.
 - [Control plane](control-plane/README.md) — Worker, D1 migration, bindings.
 - [Association member MCP](supabase/functions/association-mcp/README.md) — read-only member directory, API-key auth, deployment and harness config.
+- [REST integration brief](docs/ASSOCIATION-REST-INTEGRATION.md) — server-side website integration for ChatGPT; no MCP or JSON-RPC.

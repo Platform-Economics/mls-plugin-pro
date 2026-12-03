@@ -8,7 +8,20 @@
     "transport": "streamable-http",
     "auth": "bearer",
     "credentialRef": "ASSOCIATION_MCP_API_KEY",
-    "tools": ["search_members", "get_member"]
+    "tools": [
+      "search_members",
+      "get_member"
+    ]
   },
-  "updatedAt": "2026-12-03"
+  "updatedAt": "2026-12-03",
+  "rest": {
+    "baseUrl": "https://adyadrwazwtqajyojyqh.supabase.co/functions/v1/association-mcp",
+    "auth": "bearer",
+    "credentialRef": "ASSOCIATION_API_KEY",
+    "routes": [
+      "GET /api/health",
+      "GET /api/members?q=&office=&limit=",
+      "GET /api/members/:member_id"
+    ]
+  }
 }
