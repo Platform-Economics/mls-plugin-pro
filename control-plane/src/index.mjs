@@ -191,6 +191,9 @@ export default {
     }
     const match = url.pathname.match(/^\/agents\/([^/]+)\/feed-access$/)
     if (request.method === 'POST' && match) {
+      if (env.CONTROL_TOKEN && request.headers.get('x-control-token') !== env.CONTROL_TOKEN) {
+        return json({ error: 'unauthorized' }, 401)
+      }
       return json(await checkAgentFeedAccess(env, decodeURIComponent(match[1])))
     }
     return json({ error: 'not_found' }, 404)
