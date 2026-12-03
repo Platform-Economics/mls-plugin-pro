@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://association-marketplace.local/schemas/plugin.schema.json",
+  "title": "Generated plugin",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "pluginId", "agentId", "vendorIds", "mcpServers", "tools", "status"],
+  "properties": {
+    "schemaVersion": { "const": "0.1.0" },
+    "pluginId": { "type": "string", "minLength": 1 },
+    "agentId": { "type": "string", "minLength": 1 },
+    "vendorIds": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "mcpServers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "vendorId", "url", "transport", "auth"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "vendorId": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "pattern": "^https://" },
+          "transport": { "const": "streamable-http" },
+          "auth": { "enum": ["oauth", "apikey", "anonymous"] }
+        }
+      }
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "mcpServerId", "vendorId"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "mcpServerId": { "type": "string", "minLength": 1 },
+          "vendorId": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "generatedAt": { "type": ["string", "null"], "format": "date-time" },
+    "status": { "enum": ["draft", "generated", "submitted", "published", "revoked"] },
+    "artifact": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["objectKey", "sha256"],
+          "properties": {
+            "objectKey": { "type": "string", "minLength": 1 },
+            "sha256": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" }
+          }
+        }
+      ]
+    }
+  }
+}

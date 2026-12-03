@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://association-marketplace.local/schemas/integration.schema.json",
+  "title": "Integration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "agentId", "vendorId", "mcpServerIds", "monthlyUsd", "billing", "status"],
+  "properties": {
+    "schemaVersion": { "const": "0.1.0" },
+    "agentId": { "type": "string", "minLength": 1 },
+    "vendorId": { "type": "string", "minLength": 1 },
+    "mcpServerIds": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "monthlyUsd": { "const": 10 },
+    "billing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "customerId", "subscriptionId", "status", "entitlementActive"],
+      "properties": {
+        "provider": { "const": "stripe" },
+        "customerId": { "type": ["string", "null"] },
+        "subscriptionId": { "type": ["string", "null"] },
+        "status": { "enum": ["none", "active", "past_due", "canceled", "incomplete"] },
+        "currentPeriodEnd": { "type": ["string", "null"], "format": "date-time" },
+        "lastEventId": { "type": ["string", "null"] },
+        "lastWebhookAt": { "type": ["string", "null"], "format": "date-time" },
+        "entitlementActive": { "type": "boolean" }
+      }
+    },
+    "status": { "enum": ["pending", "active", "suspended", "revoked"] },
+    "startedAt": { "type": ["string", "null"], "format": "date-time" },
+    "contractDigests": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "agentContract": { "type": ["string", "null"], "pattern": "^sha256:[a-f0-9]{64}$" },
+        "vendorContract": { "type": ["string", "null"], "pattern": "^sha256:[a-f0-9]{64}$" }
+      }
+    }
+  }
+}

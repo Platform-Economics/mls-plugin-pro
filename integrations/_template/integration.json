@@ -4,7 +4,17 @@
   "vendorId": "<vendor>",
   "mcpServerIds": [],
   "monthlyUsd": 10,
+  "billing": {
+    "provider": "stripe",
+    "customerId": null,
+    "subscriptionId": null,
+    "status": "none",
+    "currentPeriodEnd": null,
+    "lastEventId": null,
+    "lastWebhookAt": null,
+    "entitlementActive": false
+  },
   "status": "pending",
   "startedAt": null,
-  "contractDigests": {}
+  "contractDigests": { "agentContract": null, "vendorContract": null }
 }

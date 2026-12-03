@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://association-marketplace.local/schemas/agent.schema.json",
+  "title": "Agent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "agentId", "associationId", "memberId", "brokerageId", "identity", "contracts", "trestle", "status"],
+  "properties": {
+    "schemaVersion": { "const": "0.1.0" },
+    "agentId": { "type": "string", "minLength": 1 },
+    "associationId": { "type": "string", "minLength": 1 },
+    "memberId": { "type": "string", "minLength": 1 },
+    "brokerageId": { "type": "string", "minLength": 1 },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["channel", "verified", "verifiedAt"],
+      "properties": {
+        "channel": { "enum": ["email", "phone"] },
+        "verified": { "type": "boolean" },
+        "verifiedAt": { "type": ["string", "null"], "format": "date-time" }
+      }
+    },
+    "contracts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agentContract", "vendorContract"],
+      "properties": {
+        "agentContract": { "$ref": "#/$defs/documentRef" },
+        "vendorContract": { "$ref": "#/$defs/documentRef" }
+      }
+    },
+    "trestle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["clientIdRef", "validation"],
+      "properties": {
+        "clientIdRef": { "type": "string", "minLength": 1 },
+        "validation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "checkedAt"],
+          "properties": {
+            "status": { "enum": ["unvalidated", "active", "inactive", "error"] },
+            "checkedAt": { "type": ["string", "null"], "format": "date-time" }
+          }
+        }
+      }
+    },
+    "status": { "enum": ["pending", "verified", "active", "suspended"] }
+  },
+  "$defs": {
+    "documentRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["objectKey", "sha256"],
+      "properties": {
+        "objectKey": { "type": ["string", "null"] },
+        "sha256": { "type": ["string", "null"], "pattern": "^sha256:[a-f0-9]{64}$" }
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://association-marketplace.local/schemas/vendor.schema.json",
+  "title": "Vendor",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "vendorId", "name", "status", "pricing", "mcpServers", "dataClasses", "permittedUses"],
+  "properties": {
+    "schemaVersion": { "const": "0.1.0" },
+    "vendorId": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["pending", "approved", "suspended"] },
+    "approvedBy": { "type": ["string", "null"] },
+    "approvedAt": { "type": ["string", "null"], "format": "date-time" },
+    "evidenceDigest": { "type": ["string", "null"], "pattern": "^sha256:[a-f0-9]{64}$" },
+    "pricing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["perIntegrationMonthlyUsd"],
+      "properties": { "perIntegrationMonthlyUsd": { "const": 10 } }
+    },
+    "mcpServers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "url", "transport", "auth", "tools"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "pattern": "^https://" },
+          "transport": { "const": "streamable-http" },
+          "auth": { "enum": ["oauth", "apikey", "anonymous"] },
+          "tools": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true }
+        }
+      }
+    },
+    "dataClasses": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "permittedUses": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+  }
+}
