@@ -11,7 +11,19 @@ association can connect while the LVR control plane is being seeded.
 - `verify_jwt = false`; the function checks a SHA-256 API-key hash itself.
 - The key is read-only and only authorizes `search_members` and `get_member`.
 
-## Tools
+## REST endpoints (website/server-side)
+
+| Method | Path | Purpose |
+|---|---|---|
+| `GET` | `/api/health` | Liveness |
+| `GET` | `/api/members?q=...&office=...&limit=...` | Search active members |
+| `GET` | `/api/members/:member_id` | One active member |
+
+Example: `GET https://adyadrwazwtqajyojyqh.supabase.co/functions/v1/association-mcp/api/members?q=Michael`
+with `Authorization: Bearer <key>`. Full ChatGPT integration brief:
+[`docs/ASSOCIATION-REST-INTEGRATION.md`](../../../docs/ASSOCIATION-REST-INTEGRATION.md).
+
+## MCP tools
 
 | Tool | Returns |
 |---|---|
