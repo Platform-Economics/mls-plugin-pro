@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "0.1.0",
+  "pluginId": "<plugin>",
+  "agentId": "<agent>",
+  "vendorIds": [],
+  "mcpServers": [],
+  "tools": [],
+  "generatedAt": null,
+  "status": "draft"
+}

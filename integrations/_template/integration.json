@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "0.1.0",
+  "agentId": "<agent>",
+  "vendorId": "<vendor>",
+  "mcpServerIds": [],
+  "monthlyUsd": 10,
+  "status": "pending",
+  "startedAt": null,
+  "contractDigests": {}
+}

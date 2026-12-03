@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "0.1.0",
+  "vendorId": "<vendor>",
+  "name": "<Vendor name>",
+  "status": "pending",
+  "approvedBy": null,
+  "approvedAt": null,
+  "evidenceDigest": null,
+  "pricing": { "perIntegrationMonthlyUsd": 10 },
+  "mcpServers": [],
+  "dataClasses": [],
+  "permittedUses": []
+}

@@ -1,0 +1,11 @@
+{
+  "servers": [
+    {
+      "id": "<server-id>",
+      "url": "https://<host>/<path>",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "tools": []
+    }
+  ]
+}

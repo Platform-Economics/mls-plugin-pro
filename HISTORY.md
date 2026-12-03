@@ -1,6 +1,8 @@
 # History
 
-This repository is a clean seed. No history was rewritten.
+This repository was created 2026-12-03 as a clean seed. No history was rewritten.
+It was renamed from `association-governance` to `association-marketplace` the same day, because the
+marketplace is the product and governance is a layer inside it.
 
 ## Source branches (Platform-Economics/ai-runbook-logic)
 
@@ -12,12 +14,7 @@ This repository is a clean seed. No history was rewritten.
 - `architecture/association-control-plane-spec`
 - `docs/association-agent-governance/runtime` — AAGF association model (W6)
 
-## Not yet in this repository
+## Not yet tracked here
 
-The Cloudflare control plane exists as deployed resources only:
-
-- Worker `lvr-governance-control-plane`
-- D1 `lvr-c6-governance`
-- R2 `lvr-governance-documents`
-
-Their source must be exported into this repository before the control plane is treated as tracked.
+The Cloudflare control plane exists as deployed resources only: worker
+`lvr-governance-control-plane`, D1 `lvr-c6-governance`, R2 `lvr-governance-documents`.
