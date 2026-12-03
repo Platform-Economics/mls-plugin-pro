@@ -43,3 +43,4 @@ plugins/<agentId>/<id>/      generated plugin: merged MCP servers and tools
 - [Billing](docs/BILLING.md) — Stripe owns subscriptions; we mirror status.
 - [Plugin generation](docs/GENERATION.md) — the merge rules.
 - [Control plane](control-plane/README.md) — Worker, D1 migration, bindings.
+- [Association member MCP](supabase/functions/association-mcp/README.md) — read-only member directory, API-key auth, deployment and harness config.

@@ -4,3 +4,7 @@
 *.key
 .secrets.env
 .DS_Store
+
+# Local issued credentials and profiles
+.cache/
+supabase/.temp/
