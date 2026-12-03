@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "0.1.0",
+  "association": "Las Vegas REALTORS",
+  "profile": "lvr",
+  "mcp": {
+    "serverName": "lvr_association",
+    "url": "https://adyadrwazwtqajyojyqh.supabase.co/functions/v1/association-mcp",
+    "transport": "streamable-http",
+    "auth": "bearer",
+    "credentialRef": "ASSOCIATION_MCP_API_KEY",
+    "tools": ["search_members", "get_member"]
+  },
+  "updatedAt": "2026-12-03"
+}
