@@ -30,5 +30,8 @@
       "checkedAt": "2026-12-03T05:50:00Z"
     }
   },
-  "status": "verified"
+  "status": "verified",
+  "stripe": {
+    "customerId": "cus_VjxHYpTzStcSDX"
+  }
 }

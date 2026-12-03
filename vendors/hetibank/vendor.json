@@ -6,7 +6,9 @@
   "approvedBy": "Jason",
   "approvedAt": "2026-12-02T00:00:00Z",
   "evidenceDigest": null,
-  "pricing": { "perIntegrationMonthlyUsd": 10 },
+  "pricing": {
+    "perIntegrationMonthlyUsd": 10
+  },
   "mcpServers": [
     {
       "id": "hetibank-mcp",
@@ -16,6 +18,18 @@
       "tools": []
     }
   ],
-  "dataClasses": ["listing", "property", "member"],
-  "permittedUses": ["display", "replication"]
+  "dataClasses": [
+    "listing",
+    "property",
+    "member"
+  ],
+  "permittedUses": [
+    "display",
+    "replication"
+  ],
+  "billing": {
+    "stripeProductId": "prod_VjxHC08xZWzJzZ",
+    "stripePriceId": "price_1UiTNJ9Zu8dXYcrMZLpJTyth",
+    "promotionCode": "FREEMLS"
+  }
 }

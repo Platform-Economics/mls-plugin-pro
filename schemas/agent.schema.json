@@ -133,6 +133,19 @@
         "active",
         "suspended"
       ]
+    },
+    "stripe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "customerId"
+      ],
+      "properties": {
+        "customerId": {
+          "type": "string",
+          "pattern": "^cus_"
+        }
+      }
     }
   },
   "$defs": {

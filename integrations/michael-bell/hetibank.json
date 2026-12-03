@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "0.1.0",
+  "agentId": "michael-bell",
+  "vendorId": "hetibank",
+  "mcpServerIds": [
+    "hetibank-mcp"
+  ],
+  "monthlyUsd": 10,
+  "billing": {
+    "provider": "stripe",
+    "customerId": "cus_VjxHYpTzStcSDX",
+    "subscriptionId": "sub_1UiTNL9Zu8dXYcrMhfqe5rDN",
+    "status": "active",
+    "currentPeriodEnd": "2027-01-03T06:20:15Z",
+    "lastEventId": null,
+    "lastWebhookAt": null,
+    "entitlementActive": true
+  },
+  "status": "active",
+  "startedAt": "2026-12-03T06:20:00Z",
+  "contractDigests": {
+    "agentContract": "sha256:79bc2b7472b3638f8d10afe310b31b58c3a90ada4e1c097ce64e103e3ca0e101",
+    "vendorContract": "sha256:455401fb5bc488aa2754e76283e7e745407098e6a40bf47eaeec279d83369ed1"
+  }
+}
