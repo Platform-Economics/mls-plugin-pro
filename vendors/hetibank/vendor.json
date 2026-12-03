@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "0.1.0",
+  "vendorId": "hetibank",
+  "name": "HETIBANK",
+  "status": "approved",
+  "approvedBy": "Jason",
+  "approvedAt": "2026-12-02T00:00:00Z",
+  "evidenceDigest": null,
+  "pricing": { "perIntegrationMonthlyUsd": 10 },
+  "mcpServers": [
+    {
+      "id": "hetibank-mcp",
+      "url": "https://mcp.hetibank.com/agent",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "tools": []
+    }
+  ],
+  "dataClasses": ["listing", "property", "member"],
+  "permittedUses": ["display", "replication"]
+}

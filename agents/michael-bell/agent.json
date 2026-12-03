@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "0.1.0",
+  "agentId": "michael-bell",
+  "associationId": "lvr",
+  "memberId": "224763",
+  "brokerageId": "MRID",
+  "identity": { "channel": "email", "verified": false, "verifiedAt": null },
+  "contracts": {
+    "agentContract": {
+      "objectKey": "evidence/lvr/michael-bell/LVRMLS-Participant-DLA-Addendum.pdf",
+      "sha256": "sha256:79bc2b7472b3638f8d10afe310b31b58c3a90ada4e1c097ce64e103e3ca0e101"
+    },
+    "vendorContract": {
+      "objectKey": "evidence/lvr/michael-bell/Greater-Las-Vegas-Participant-Data-Access-2020.pdf",
+      "sha256": "sha256:455401fb5bc488aa2754e76283e7e745407098e6a40bf47eaeec279d83369ed1"
+    }
+  },
+  "trestle": {
+    "clientIdRef": "TRESTLE_CLIENT_ID",
+    "validation": { "status": "active", "checkedAt": "2026-12-03T05:50:00Z" }
+  },
+  "status": "pending"
+}

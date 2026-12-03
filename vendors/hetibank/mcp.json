@@ -1,0 +1,11 @@
+{
+  "servers": [
+    {
+      "id": "hetibank-mcp",
+      "url": "https://mcp.hetibank.com/agent",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "tools": []
+    }
+  ]
+}

@@ -36,3 +36,10 @@ plugins/<agentId>/<id>/      generated plugin: merged MCP servers and tools
 3. **The vendor moves and hosts data.** The marketplace stores settings, contracts and generated
    plugins, never listing data.
 4. **A generated plugin is reproducible** from its vendor set and MCP server list.
+
+## Documentation
+
+- [Feed access validation (daily)](docs/FEED-ACCESS.md) — the one procedure, the result states, and the fail-closed rule.
+- [Billing](docs/BILLING.md) — Stripe owns subscriptions; we mirror status.
+- [Plugin generation](docs/GENERATION.md) — the merge rules.
+- [Control plane](control-plane/README.md) — Worker, D1 migration, bindings.
