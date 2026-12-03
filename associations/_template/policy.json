@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "0.1.0",
+  "associationId": "<mls>",
+  "dataClasses": [],
+  "permittedUses": [],
+  "display": { "idxAllowed": false, "consumerDisplay": false },
+  "updatedAt": null
+}

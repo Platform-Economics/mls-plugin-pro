@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "0.1.0",
+  "associationId": "<mls>",
+  "mlsId": "<MLS-ID>",
+  "name": "<Association name>",
+  "reso": { "certified": false, "version": "2.1", "metadataUrl": "" },
+  "trestle": { "clientIdRef": "TRESTLE_CLIENT_ID", "validationPath": "" },
+  "status": "draft",
+  "updatedAt": null
+}
