@@ -52,3 +52,19 @@ with that permission (or a dashboard route) is available.
 | Promotion code | `FREEMLS` |
 | Demo customer | `cus_VjxHYpTzStcSDX` |
 | Demo subscription | `sub_1UiTNL9Zu8dXYcrMhfqe5rDN` (active, $0 paid) |
+
+## Account ownership
+
+The Stripe account `acct_1U0XAM9Zu8dXYcrM` is **Hetibank's vendor account** — the approved vendor for
+MLS hosting, API, and MCP. For this demo the marketplace creates its products, coupons, customer, and
+webhook endpoints inside that account.
+
+| Secret | Owner | Used by |
+|---|---|---|
+| `STRIPE_SECRET_KEY` | Hetibank vendor | marketplace control plane and the vendor app |
+| `STRIPE_WEBHOOK_SECRET` | Hetibank vendor | the vendor's own Stripe endpoint |
+| `STRIPE_MARKETPLACE_WEBHOOK_SECRET` | marketplace | `lvr-governance-control-plane` |
+| `STRIPE_PUBLISHABLE_KEY` | Hetibank vendor | storefront/dashboard (public) |
+
+A second vendor would bring its own account; the marketplace should then key billing records by
+`stripeAccountId`, which the vendor record now carries.

@@ -30,6 +30,8 @@
   "billing": {
     "stripeProductId": "prod_VjxHC08xZWzJzZ",
     "stripePriceId": "price_1UiTNJ9Zu8dXYcrMZLpJTyth",
-    "promotionCode": "FREEMLS"
+    "promotionCode": "FREEMLS",
+    "stripeAccountId": "acct_1U0XAM9Zu8dXYcrM",
+    "publishableKeyRef": "STRIPE_PUBLISHABLE_KEY"
   }
 }
