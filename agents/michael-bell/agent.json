@@ -4,7 +4,15 @@
   "associationId": "lvr",
   "memberId": "224763",
   "brokerageId": "MRID",
-  "identity": { "channel": "email", "verified": false, "verifiedAt": null },
+  "identity": {
+    "channels": [
+      "email",
+      "phone"
+    ],
+    "verified": true,
+    "verifiedAt": "2026-12-03T06:15:00Z",
+    "source": "hetibank"
+  },
   "contracts": {
     "agentContract": {
       "objectKey": "evidence/lvr/michael-bell/LVRMLS-Participant-DLA-Addendum.pdf",
@@ -17,7 +25,10 @@
   },
   "trestle": {
     "clientIdRef": "TRESTLE_CLIENT_ID",
-    "validation": { "status": "active", "checkedAt": "2026-12-03T05:50:00Z" }
+    "validation": {
+      "status": "active",
+      "checkedAt": "2026-12-03T05:50:00Z"
+    }
   },
-  "status": "pending"
+  "status": "verified"
 }

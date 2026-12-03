@@ -69,6 +69,17 @@ def cross_check(schemas, failures):
         record = json.loads(path.read_text())
         agents[record["agentId"]] = record
 
+    for agent_id, record in agents.items():
+        identity = record['identity']
+        if identity['verified'] and not identity.get('verifiedAt'):
+            failures.append(f'agent {agent_id}: verified without verifiedAt')
+        if record['status'] in ('verified', 'active'):
+            if not identity['verified']:
+                failures.append(f'agent {agent_id}: status {record["status"]} requires verified identity')
+            for name, ref in record['contracts'].items():
+                if not ref.get('objectKey') or not ref.get('sha256'):
+                    failures.append(f'agent {agent_id}: status {record["status"]} requires {name} objectKey and sha256')
+
     for path in integration_paths:
         record = json.loads(path.read_text())
         billing = record["billing"]

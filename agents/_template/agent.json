@@ -4,14 +4,30 @@
   "associationId": "<mls>",
   "memberId": "<member>",
   "brokerageId": "<brokerage>",
-  "identity": { "channel": "email", "verified": false, "verifiedAt": null },
+  "identity": {
+    "channels": [
+      "email"
+    ],
+    "verified": false,
+    "verifiedAt": null,
+    "source": "manual"
+  },
   "contracts": {
-    "agentContract": { "objectKey": null, "sha256": null },
-    "vendorContract": { "objectKey": null, "sha256": null }
+    "agentContract": {
+      "objectKey": null,
+      "sha256": null
+    },
+    "vendorContract": {
+      "objectKey": null,
+      "sha256": null
+    }
   },
   "trestle": {
     "clientIdRef": "TRESTLE_CLIENT_ID",
-    "validation": { "status": "unvalidated", "checkedAt": null }
+    "validation": {
+      "status": "unvalidated",
+      "checkedAt": null
+    }
   },
   "status": "pending"
 }
