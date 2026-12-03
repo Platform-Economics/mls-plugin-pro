@@ -197,11 +197,35 @@ export default {
   },
 
   async scheduled(_event, env) {
-    const { results } = await env.DB.prepare(
-      "SELECT agent_id FROM agents WHERE trestle_credential_ref IS NOT NULL AND status IN ('verified','active')",
-    ).all()
-    for (const row of results ?? []) {
-      await checkAgentFeedAccess(env, row.agent_id)
+    const runId = crypto.randomUUID()
+    const ranAt = new Date().toISOString()
+    let selected = 0
+    let processed = 0
+    const errors = []
+    try {
+      const { results } = await env.DB.prepare(
+        "SELECT agent_id FROM agents WHERE trestle_credential_ref IS NOT NULL AND status != 'suspended'",
+      ).all()
+      selected = (results ?? []).length
+      for (const row of results ?? []) {
+        try {
+          await checkAgentFeedAccess(env, row.agent_id)
+          processed += 1
+        } catch (error) {
+          errors.push(`${row.agent_id}: ${error.message}`)
+        }
+      }
+    } catch (error) {
+      errors.push(`select: ${error.message}`)
+    }
+    try {
+      await env.DB.prepare(
+        'INSERT INTO cron_runs (run_id, ran_at, selected, processed, errors) VALUES (?, ?, ?, ?, ?)',
+      )
+        .bind(runId, ranAt, selected, processed, errors.join('; ') || null)
+        .run()
+    } catch (error) {
+      console.error('cron_runs write failed', error.message)
     }
   },
 }

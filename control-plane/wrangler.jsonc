@@ -3,14 +3,26 @@
   "main": "src/index.mjs",
   "compatibility_date": "2026-11-01",
   "d1_databases": [
-    { "binding": "DB", "database_name": "lvr-c6-governance", "database_id": "969fffb7-e1a1-46f3-966f-56308e9db0c2" }
+    {
+      "binding": "DB",
+      "database_name": "lvr-c6-governance",
+      "database_id": "969fffb7-e1a1-46f3-966f-56308e9db0c2"
+    }
   ],
   "r2_buckets": [
-    { "binding": "GOVERNANCE_DOCS", "bucket_name": "lvr-governance-documents" }
+    {
+      "binding": "GOVERNANCE_DOCS",
+      "bucket_name": "lvr-governance-documents"
+    }
   ],
-  "triggers": { "crons": ["0 6 * * *"] },
+  "triggers": {
+    "crons": [
+      "0 6 * * *"
+    ]
+  },
   "vars": {
     "TRESTLE_TOKEN_URL": "https://api.cotality.com/trestle/oidc/connect/token",
     "TRESTLE_API_BASE": "https://api.cotality.com/trestle/odata"
-  }
+  },
+  "workers_dev": false
 }
