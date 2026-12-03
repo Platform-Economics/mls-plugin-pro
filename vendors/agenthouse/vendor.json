@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "0.1.0",
+  "vendorId": "agenthouse",
+  "name": "AgentHouse AI",
+  "status": "pending",
+  "approvedBy": null,
+  "approvedAt": null,
+  "evidenceDigest": null,
+  "pricing": { "perIntegrationMonthlyUsd": 10 },
+  "mcpServers": [],
+  "dataClasses": ["offer_draft", "offer_terms", "offer_documents"],
+  "permittedUses": ["offer_authoring", "display"]
+}
