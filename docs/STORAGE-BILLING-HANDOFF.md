@@ -55,8 +55,8 @@ Not finished:
 
 ## 3.1 Domains and repo
 
-- Marketing: `https://mcpplugin.pro`
-- LVR deployment: `https://lvr.mcpplugin.pro`
+- Marketing: `https://mlsplugin.pro`
+- LVR deployment: `https://lvr.mlsplugin.pro`
 - Repo: `Platform-Economics/association-marketplace` (LVR is the first Association Deployment)
 - Control plane and association MCP remain separate hosts.
 

@@ -14,8 +14,8 @@ Governance is a layer inside the marketplace, not its identity.
 
 | Surface | URL | Purpose |
 |---|---|---|
-| Marketing | `https://mcpplugin.pro` | Marketplace overview, association entry, pricing |
-| LVR deployment | `https://lvr.mcpplugin.pro` | First Association Deployment: LVR signup, verification, vendor selection, account |
+| Marketing | `https://mlsplugin.pro` | Marketplace overview, association entry, pricing |
+| LVR deployment | `https://lvr.mlsplugin.pro` | First Association Deployment: LVR signup, verification, vendor selection, account |
 | Control plane | Cloudflare Worker | Stripe webhook, entitlement, contract metadata, feed checks |
 | Association MCP | separate host/key | Member lookup and verification only |
 | HETIBANK | `https://www.hetibank.com` | Separate product; no shared host, cookie, key or database |
@@ -48,9 +48,9 @@ application credentials.
 ## Architecture
 
 ```text
-mcpplugin.pro
+mlsplugin.pro
   └─ marketing site
-lvr.mcpplugin.pro
+lvr.mlsplugin.pro
   └─ LVR tenant site
        ├─ member signup / email+phone verification
        ├─ vendor selection / contracts
