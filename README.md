@@ -2,7 +2,8 @@
 
 **Connect an association's verified members to the MCP vendors and plugins they choose.**
 
-The marketplace is the product. An association brings its members and their rights. A vendor brings
+The marketplace is the product. An association brings its members and their rights. LVR is the first
+Association Deployment; future associations use additional tenant deployments of the same product. A vendor brings
 an MCP server and its data. An agent selects the vendors it needs, verifies association membership,
 accepts the contracts, and pays for each active MCP connection. The marketplace then generates the
 agent's plugin from the selected MCP servers and tools.
@@ -13,8 +14,8 @@ Governance is a layer inside the marketplace, not its identity.
 
 | Surface | URL | Purpose |
 |---|---|---|
-| Marketing | `https://mcpplugin.pro` | Product overview, association entry, pricing |
-| LVR tenant | `https://lvr.mcpplugin.pro` | LVR signup, verification, vendor selection, account |
+| Marketing | `https://mcpplugin.pro` | Marketplace overview, association entry, pricing |
+| LVR deployment | `https://lvr.mcpplugin.pro` | First Association Deployment: LVR signup, verification, vendor selection, account |
 | Control plane | Cloudflare Worker | Stripe webhook, entitlement, contract metadata, feed checks |
 | Association MCP | separate host/key | Member lookup and verification only |
 | HETIBANK | `https://www.hetibank.com` | Separate product; no shared host, cookie, key or database |
@@ -68,6 +69,8 @@ Association MCP (separate host/key)
 ## Repository layout
 
 ```text
+sites/lvr/                   first association deployment (pending import)
+sites/marketing/             marketplace entry site (planned)
 associations/<mls>/          association context, membership, policy
 vendors/<vendorId>/          vendor settings, MCP servers, pricing
 agents/<agentId>/            agent setup: contracts, identity, status
@@ -100,7 +103,8 @@ docs/                        billing, domains, storage, generation, boundaries
 - Real email/SMS delivery still needs a live test with a consenting member.
 - Contract storage routes and the login entitlement read are planned, not implemented.
 - Billing uses HETIBANK's existing Stripe account; association-owned billing is deferred.
-- The website application is deployed separately from this repository; the domain map is in `docs/DOMAINS-AND-HOSTING.md`.
+- The LVR website is the first **Association Deployment** and belongs in this repository. Its source
+  is pending import; the domain map is in `docs/DOMAINS-AND-HOSTING.md`.
 
 ## Operations
 
