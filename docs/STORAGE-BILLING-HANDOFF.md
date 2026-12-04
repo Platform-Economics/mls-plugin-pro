@@ -53,6 +53,16 @@ Not finished:
 | Retention | Version contracts; retain accepted versions for audit | Replacing a contract must not erase the accepted version |
 | Entitlement source | D1 mirror; Stripe is authoritative for billing | Login must not call Stripe synchronously |
 
+## 3.1 Domains and repo
+
+- Marketing: `https://mcpplugin.pro`
+- LVR tenant: `https://lvr.mcpplugin.pro`
+- Repo: `Platform-Economics/association-marketplace`
+- Control plane and association MCP remain separate hosts.
+
+See [`DOMAINS-AND-HOSTING.md`](DOMAINS-AND-HOSTING.md). The website/Pages source is not on `main`
+yet; publish it before wiring custom domains.
+
 ## 4. Resources
 
 ### Stripe
