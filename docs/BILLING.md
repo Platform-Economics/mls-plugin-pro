@@ -3,6 +3,15 @@
 Stripe owns subscriptions, invoices, renewals, dunning, and payment methods. This platform never
 creates or cancels a subscription and never charges a card.
 
+## Marketplace pricing
+
+- HETIBANK is the merchant of record for this phase.
+- Account creation is free.
+- Each active MCP connection costs **$10/month** per agent and vendor.
+- The agent holds one subscription with `quantity` = active connections.
+- Typical agent with 2–3 vendors: **$20–$30/month**.
+- Plugin creation requires at least one active vendor/MCP connection.
+
 ## What we store
 
 `integrations` holds only:
