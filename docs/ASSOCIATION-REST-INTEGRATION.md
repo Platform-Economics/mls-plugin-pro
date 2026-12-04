@@ -3,8 +3,10 @@
 Use this brief as the implementation instruction. The website must call a plain HTTPS REST API on its
 server. **Do not use an MCP server or JSON-RPC for server-side communication.**
 
-> **Scope:** this API is the association member directory only. It is not the HETIBANK offer catalog,
-> a property/transaction API, or an association plugin. See
+> **Scope:** this API is the association member directory only. Directory lookup is **not identity
+> verification**; signup needs association SSO, an association-issued one-time code, or a documented
+> step-up match that returns verification claims. It is not the HETIBANK offer catalog, a
+> property/transaction API, or an association plugin. See
 > [`ASSOCIATION-MCP-BOUNDARY.md`](ASSOCIATION-MCP-BOUNDARY.md).
 
 ## Task
