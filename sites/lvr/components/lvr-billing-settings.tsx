@@ -1,0 +1,23 @@
+"use client";
+import { useEffect,useState,type FormEvent } from 'react';
+import type { BillingSettingsStatus } from '@/lib/lvr/marketplace-types';
+import styles from './lvr-marketplace.module.css';
+
+const endpoint='/api/lvr/billing/settings';
+type BillingResponse={ok:boolean;data:BillingSettingsStatus;error?:{message?:string}};
+export default function LvrBillingSettings(){
+  const [status,setStatus]=useState<BillingSettingsStatus|null>(null),[editing,setEditing]=useState(false),[key,setKey]=useState(''),[webhook,setWebhook]=useState(''),[portal,setPortal]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[error,setError]=useState('');
+  useEffect(()=>{let alive=true;fetch(endpoint,{cache:'no-store'}).then(async response=>{const body=await response.json() as BillingResponse;if(!response.ok||!body.ok)throw new Error(body.error?.message||'Billing settings could not be loaded.');if(alive){setStatus(body.data);setPortal(body.data.portalConfigurationId||'');}}).catch(caught=>{if(alive)setError(caught instanceof Error?caught.message:'Billing settings could not be loaded.');});return()=>{alive=false;};},[]);
+  async function save(event:FormEvent){event.preventDefault();setBusy(true);setError('');setMessage('');try{const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...(key?{apiKey:key}:{}),...(webhook?{webhookSecret:webhook}:{}),portalConfigurationId:portal})}),body=await response.json() as BillingResponse;if(!response.ok||!body.ok)throw new Error(body.error?.message||'Settings could not be saved.');setStatus(body.data);setKey('');setWebhook('');setEditing(false);setMessage('Billing settings saved securely. No customer was charged.');}catch(caught){setError(caught instanceof Error?caught.message:'Settings could not be saved.');}finally{setBusy(false);}}
+  return <section className={styles.billing}>
+    <div className={styles.top}><div><h3>Integration billing</h3><p className={styles.fine}>{status?.configured?`Configured · ${status.mode==='test'?'Sandbox':'Live'} mode`:'Not connected · paid activation is unavailable'}</p></div><button type="button" className={styles.button} disabled={!status||busy} onClick={()=>setEditing(value=>!value)}>{editing?'Close':'Configure'}</button></div>
+    {error&&<div className={styles.error} role="alert">{error}</div>}{message&&<div className={styles.notice} role="status">{message}</div>}
+    {editing&&<form className={styles.editor} onSubmit={save}>
+      <label>Stripe restricted API key<input type="password" autoComplete="new-password" value={key} onChange={event=>setKey(event.target.value)} disabled={busy} placeholder={status?.apiKeyConfigured?'Saved — enter only to replace':'rk_test_… or rk_live_…'}/></label>
+      <label>Webhook signing secret<input type="password" autoComplete="new-password" value={webhook} onChange={event=>setWebhook(event.target.value)} disabled={busy} placeholder={status?.webhookSecretConfigured?'Saved — enter only to replace':'whsec_…'}/></label>
+      <label>Customer portal configuration (optional)<input value={portal} onChange={event=>setPortal(event.target.value)} disabled={busy} placeholder="bpc_… or the account default"/></label>
+      <div className={styles.actions}><button type="submit" className={styles.primary} disabled={busy}>{busy?'Saving…':'Save billing settings'}</button></div>
+      <details><summary>Webhook and account setup</summary><p className={styles.fine}>Create a separate Stripe sandbox for testing. Store a restricted key with Customers, Checkout Sessions, Subscriptions, Customer Portal, Invoices, Invoice Payments and Charges permissions required by the application. Keep keys in this encrypted settings form.</p><p className={styles.fine}>Webhook destination:</p><code>{status?.webhookUrl}</code><p className={styles.fine}>Enable checkout.session.completed, checkout.session.async_payment_succeeded, checkout.session.async_payment_failed, checkout.session.expired, customer.subscription.created/updated/deleted/paused/resumed, invoice.paid, invoice.payment_failed, invoice.payment_action_required, invoice.marked_uncollectible, invoice.voided, charge.dispute.created, charge.refunded and radar.early_fraud_warning.created. Use API version 2026-11-18.endive.</p><p className={styles.fine}>Enable payment-method management in your Stripe Customer Portal. Subscription cancellation is also available directly in this marketplace. Review the tax treatment of integration subscriptions before enabling live payments; automatic tax collection is not enabled by this setup.</p></details>
+    </form>}
+  </section>;
+}

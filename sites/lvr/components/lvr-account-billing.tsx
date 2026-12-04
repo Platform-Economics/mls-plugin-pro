@@ -1,0 +1,16 @@
+"use client";
+import { useCallback,useEffect,useState } from 'react';
+import styles from './lvr-marketplace.module.css';
+type Subscription={vendorId:string;name:string;status:string;validUntil:string|null;cancelAtPeriodEnd:number;mode:string;riskHold:number};
+export default function LvrAccountBilling(){
+  const [items,setItems]=useState<Subscription[]|null>(null),[error,setError]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false);
+  const refresh=useCallback(async()=>{try{const response=await fetch('/api/lvr/billing/account',{cache:'no-store'}),body=await response.json() as {ok:boolean;data:Subscription[];error?:{message?:string}};if(!response.ok||!body.ok)throw new Error(body.error?.message||'Subscriptions could not be loaded.');setItems(body.data);}catch(caught){setError(caught instanceof Error?caught.message:'Subscriptions could not be loaded.');}},[]);
+  useEffect(()=>{let active=true;queueMicrotask(()=>{if(active)void refresh();});return()=>{active=false;};},[refresh]);
+  async function action(action:string,input?:unknown){setBusy(true);setError('');try{const response=await fetch('/api/lvr/billing/account',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,input})}),body=await response.json() as {ok:boolean;data:{url?:string;message?:string};error?:{message?:string}};if(!response.ok||!body.ok)throw new Error(body.error?.message||'Billing could not be updated.');if(body.data.url){window.location.assign(body.data.url);return;}setNotice(body.data.message||'Billing updated.');await refresh();}catch(caught){setError(caught instanceof Error?caught.message:'Billing could not be updated.');}finally{setBusy(false);}}
+  return <div className={styles.workspace}><header className={styles.heading}><p className={styles.eyebrow}>YOUR ACCOUNT</p><h2>Manage your subscriptions.</h2><p>Review or cancel your integrations here, including when your MLS membership or workspace access changes.</p></header>
+    {error&&<div className={styles.error} role="alert">{error}</div>}{notice&&<div className={styles.notice} role="status">{notice}</div>}
+    {items===null&&!error&&<div className={styles.empty}>Loading subscriptions…</div>}{items?.length===0&&<div className={styles.empty}>This account has no integration subscriptions.</div>}
+    {items?.map(item=><section className={styles.card} key={item.vendorId}><div className={styles.top}><h3>{item.name}</h3><span className={styles.badge}>{item.riskHold?'Billing review':item.cancelAtPeriodEnd?'Renewal canceled':item.status.replaceAll('_',' ')}</span></div>{item.validUntil&&<p>Paid period ends {new Date(item.validUntil).toLocaleDateString()}.</p>}<p className={styles.fine}>{item.mode==='test'?'Sandbox subscription':'Live subscription'} · One connection for this account.</p><div className={styles.actions}><button disabled={busy} onClick={()=>void action('portal')}>Manage payment details</button>{!item.cancelAtPeriodEnd&&!['canceled','incomplete_expired'].includes(item.status)&&<button disabled={busy} onClick={()=>{if(window.confirm(`Cancel renewal for ${item.name}?`))void action('cancel',{vendorId:item.vendorId,confirmed:true});}}>Cancel subscription</button>}</div></section>)}
+    <a className={styles.button} href="/dashboard?section=marketplace">Back to marketplace</a>
+  </div>;
+}

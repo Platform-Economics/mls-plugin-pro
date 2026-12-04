@@ -1,0 +1,12 @@
+import LvrDashboard from '@/components/lvr-dashboard';
+import { requireChatGPTUser } from '@/app/chatgpt-auth';
+import { getAccessState } from '@/lib/lvr/member-access';
+import { redirect } from 'next/navigation';
+
+export const dynamic = 'force-dynamic';
+
+export default async function AdminDashboard() {
+  const access = await getAccessState(await requireChatGPTUser('/admin'));
+  if (access.accessKind !== 'admin') redirect(access.canOpenDashboard ? '/dashboard' : '/');
+  return <LvrDashboard adminMode />;
+}
