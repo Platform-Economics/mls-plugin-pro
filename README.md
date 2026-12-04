@@ -1,47 +1,128 @@
-# Association marketplace
+# Association Marketplace
 
-**Connect your association, brokers, and agents with ChatGPT.**
+**Connect an association's verified members to the MCP vendors and plugins they choose.**
 
-The marketplace is the product. An association brings its members and their rights; a vendor brings
-an MCP server and data; an agent selects the vendors it needs and pays for each integration. The
-marketplace then generates and stores the agent's plugin with the selected MCP servers and tools.
+The marketplace is the product. An association brings its members and their rights. A vendor brings
+an MCP server and its data. An agent selects the vendors it needs, verifies association membership,
+accepts the contracts, and pays for each active MCP connection. The marketplace then generates the
+agent's plugin from the selected MCP servers and tools.
 
 Governance is a layer inside the marketplace, not its identity.
 
-## Flows
+## Surfaces
 
-1. **Association joins** → `associations/<mls>/` records the MLS, its members and its policy.
-2. **Agent registers** → `agents/<agentId>/` holds the agent contract, vendor contract and Trestle
-   credential reference; identity is verified by member email or phone.
-3. **Vendor lists its capability** → `vendors/<vendorId>/` holds vendor settings and its MCP servers.
-4. **Agent subscribes** → `integrations/<agentId>/<vendorId>.json`, **$10 per month per integration**.
-5. **Marketplace generates the plugin** → `plugins/<agentId>/<pluginId>/` with the merged MCP servers
-   and tools, stored and versioned.
-6. **Broker and association oversight** read the same records; the association does not re-host data.
+| Surface | URL | Purpose |
+|---|---|---|
+| Marketing | `https://mcpplugin.pro` | Product overview, association entry, pricing |
+| LVR tenant | `https://lvr.mcpplugin.pro` | LVR signup, verification, vendor selection, account |
+| Control plane | Cloudflare Worker | Stripe webhook, entitlement, contract metadata, feed checks |
+| Association MCP | separate host/key | Member lookup and verification only |
+| HETIBANK | `https://www.hetibank.com` | Separate product; no shared host, cookie, key or database |
 
-## Layout
+See [`docs/DOMAINS-AND-HOSTING.md`](docs/DOMAINS-AND-HOSTING.md).
 
+## How it works
+
+1. **Association joins** — `associations/<mls>/` records the MLS, members and policy.
+2. **Agent registers** — the account is free. Membership is verified by a code sent to the
+   registered email and phone; the agent enters either code.
+3. **Agent selects vendors** — each active vendor/MCP connection is $10/month.
+4. **Agent accepts contracts** — agent and vendor agreements are stored privately with SHA-256
+   digests. Accepted versions are immutable.
+5. **Agent subscribes** — one HETIBANK subscription per agent, with `quantity` equal to active MCP
+   connections. Stripe owns payment methods, invoices, dunning and cancellation.
+6. **Marketplace generates the plugin** — plugin creation requires at least one active vendor/MCP
+   connection; the generated plugin merges the selected MCP servers and tools.
+
+### Pricing
+
+- Account creation: **free**
+- Active MCP connection: **$10/month per agent and vendor**
+- Typical agent with 2–3 vendors: **$20–$30/month**
+- Plugin creation: requires **at least one active vendor/MCP connection**
+
+HETIBANK is merchant of record for this phase. The association does not own or reuse HETIBANK's
+application credentials.
+
+## Architecture
+
+```text
+mcpplugin.pro
+  └─ marketing site
+lvr.mcpplugin.pro
+  └─ LVR tenant site
+       ├─ member signup / email+phone verification
+       ├─ vendor selection / contracts
+       ├─ Stripe Checkout + Customer Portal
+       └─ plugin generation
+
+Cloudflare control plane
+  ├─ D1: agents, connections, integrations, billing events, contracts
+  ├─ R2: private MLS contracts
+  └─ Stripe webhook → entitlement_active
+
+Association MCP (separate host/key)
+  └─ member lookup + verification claims only
 ```
+
+## Repository layout
+
+```text
 associations/<mls>/          association context, membership, policy
 vendors/<vendorId>/          vendor settings, MCP servers, pricing
-agents/<agentId>/            agent setup: contracts, Trestle reference, status
-integrations/<agentId>/      one file per vendor subscription ($10/month)
+agents/<agentId>/            agent setup: contracts, identity, status
+integrations/<agentId>/      vendor subscriptions and quantity
+connections/                 agent + vendor + MCP server connections (planned)
 plugins/<agentId>/<id>/      generated plugin: merged MCP servers and tools
+control-plane/               Cloudflare Worker, D1 migrations, R2 binding
+supabase/functions/          association member MCP/API
+schemas/                     agent, vendor, integration, plugin schemas
+docs/                        billing, domains, storage, generation, boundaries
 ```
 
-## Rules
+## Security and boundaries
 
-1. **No credentials in git.** Trestle secrets and tokens are referenced by name only.
-2. **A subscription is evidence.** Every integration cites its contracts and their digests.
-3. **The vendor moves and hosts data.** The marketplace stores settings, contracts and generated
-   plugins, never listing data.
-4. **A generated plugin is reproducible** from its vendor set and MCP server list.
+1. **No credentials in git.** Trestle, Stripe and MCP secrets are referenced by name only.
+2. **Private contracts.** R2 objects are private; downloads are authorized and short-lived.
+3. **No shared HETIBANK data.** No HETIBANK application database, keys, cookies or hostnames.
+4. **Association MCP is member-only.** It is not the offer catalog, property/transaction API,
+   AgentHouse, or an association plugin.
+5. **Identity is not a directory lookup.** A member record is not proof; signup requires the
+   email/phone code, association SSO, or a documented step-up verification.
+6. **Stripe owns billing.** The app mirrors subscription state into D1 and checks
+   `entitlement_active` at login; it does not handle card data.
+7. **A generated plugin is reproducible** from its vendor set and MCP server list.
+
+## Current status
+
+- LVR signup, email/SMS verification, admin MCP connection, member search and exact MLS lookup are
+  live in LVR v31.
+- Real email/SMS delivery still needs a live test with a consenting member.
+- Contract storage routes and the login entitlement read are planned, not implemented.
+- Billing uses HETIBANK's existing Stripe account; association-owned billing is deferred.
+- The website application is deployed separately from this repository; the domain map is in `docs/DOMAINS-AND-HOSTING.md`.
+
+## Operations
+
+- Schema/domain check: `python3 tools/check.py`
+- Apply D1 migrations:
+  ```bash
+  wrangler d1 migrations apply lvr-c6-governance --remote
+  ```
+- Deploy control plane:
+  ```bash
+  wrangler deploy
+  ```
+- Set secrets in Cloudflare/Stripe dashboards; never in this repo.
 
 ## Documentation
 
-- [Feed access validation (daily)](docs/FEED-ACCESS.md) — the one procedure, the result states, and the fail-closed rule.
-- [Billing](docs/BILLING.md) — Stripe owns subscriptions; we mirror status.
-- [Plugin generation](docs/GENERATION.md) — the merge rules.
-- [Control plane](control-plane/README.md) — Worker, D1 migration, bindings.
-- [Association member MCP](supabase/functions/association-mcp/README.md) — read-only member directory, API-key auth, deployment and harness config.
-- [REST integration brief](docs/ASSOCIATION-REST-INTEGRATION.md) — server-side website integration for ChatGPT; no MCP or JSON-RPC.
+- [Domains and hosting](docs/DOMAINS-AND-HOSTING.md)
+- [Billing](docs/BILLING.md)
+- [Storage and Stripe handoff](docs/STORAGE-BILLING-HANDOFF.md)
+- [Association MCP boundary](docs/ASSOCIATION-MCP-BOUNDARY.md)
+- [Association REST integration](docs/ASSOCIATION-REST-INTEGRATION.md)
+- [Feed access validation](docs/FEED-ACCESS.md)
+- [Plugin generation](docs/GENERATION.md)
+- [Control plane](control-plane/README.md)
+- [Association member MCP](supabase/functions/association-mcp/README.md)
