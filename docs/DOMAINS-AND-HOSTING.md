@@ -4,8 +4,8 @@
 
 | Surface | Host | Purpose |
 |---|---|---|
-| Marketing site | `https://mcpplugin.pro` | Product overview, association entry, pricing |
-| LVR tenant site | `https://lvr.mcpplugin.pro` | LVR member signup, onboarding, account, plugin creation |
+| Marketing site | `https://mcpplugin.pro` | Marketplace overview, association entry, pricing |
+| LVR deployment | `https://lvr.mcpplugin.pro` | First Association Deployment: signup, onboarding, account, plugin creation |
 | Control plane | `https://<control-plane-worker>` | Stripe webhook, entitlement, contract metadata |
 | Association MCP | `https://<association-mcp>` | Member lookup only; separate credential |
 | HETIBANK | `https://www.hetibank.com` | Separate product; do not mix hosts or cookies |
@@ -20,17 +20,17 @@ Current `main` contains:
 - `supabase/functions/association-mcp/` — member-directory MCP/API
 - `agents/`, `vendors/`, `associations/`, `schemas/`, `docs/`
 
-**Not present on `main`:** the website/Pages application source, `next.config`, a Pages
-`wrangler.toml`, or a custom-domain configuration. If the site lives in this repo, it is on an
-unmerged branch/workspace and needs to be pushed before hosting work starts.
+The LVR website is part of this marketplace repository as the first **Association Deployment**. Its
+source is not on `main` yet; it should be imported under `sites/lvr/` (or an equivalent app path) and
+reviewed before custom-domain wiring.
 
 ## Hosting rules
 
-- The marketing site and LVR tenant may share a Pages project or use separate projects, but the
-  tenant must have its own hostname and cookies.
+- The marketing site and LVR deployment may share a Pages project or use separate projects, but the
+  deployment must have its own hostname and cookies.
 - Cookies for `lvr.mcpplugin.pro` are host-only. Do not set a `.mcpplugin.pro` cookie that the
   marketing site can read.
-- CORS on the tenant API allows only `https://lvr.mcpplugin.pro`.
+- CORS on the LVR API allows only `https://lvr.mcpplugin.pro`.
 - Stripe webhooks go to the control-plane Worker, never to the Pages site.
 - The association MCP remains on its own host and key; agents never receive that key.
 

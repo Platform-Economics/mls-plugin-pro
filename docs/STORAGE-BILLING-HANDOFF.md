@@ -56,12 +56,12 @@ Not finished:
 ## 3.1 Domains and repo
 
 - Marketing: `https://mcpplugin.pro`
-- LVR tenant: `https://lvr.mcpplugin.pro`
-- Repo: `Platform-Economics/association-marketplace`
+- LVR deployment: `https://lvr.mcpplugin.pro`
+- Repo: `Platform-Economics/association-marketplace` (LVR is the first Association Deployment)
 - Control plane and association MCP remain separate hosts.
 
-See [`DOMAINS-AND-HOSTING.md`](DOMAINS-AND-HOSTING.md). The website/Pages source is not on `main`
-yet; publish it before wiring custom domains.
+See [`DOMAINS-AND-HOSTING.md`](DOMAINS-AND-HOSTING.md). The LVR site belongs in this repo and its
+source is pending import; add it under `sites/lvr/` before wiring custom domains.
 
 ## 4. Resources
 
