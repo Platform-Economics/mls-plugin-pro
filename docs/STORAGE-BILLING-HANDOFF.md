@@ -10,8 +10,8 @@ Finish the LVR association marketplace setup for:
 1. Private R2 storage for MLS contracts — vendor and agent.
 2. Stripe-owned customer, subscription and invoice management.
 3. Webhook-driven entitlement checks used by signup/login.
-4. A ChatGPT/implementation-agent handoff that can be executed without touching HETIBANK or
-   AgentHouse.
+4. A ChatGPT/implementation-agent handoff that can be executed without touching HETIBANK application
+   code or AgentHouse.
 
 The association marketplace remains separate from HETIBANK, AgentHouse and the association MCP.
 
@@ -34,8 +34,8 @@ Not finished:
 - No R2 upload/download/presign routes.
 - No contract metadata/acceptance table or UI.
 - No login entitlement read endpoint.
-- Stripe objects live in HETIBANK's vendor account; the association needs its own account or
-  Connect model.
+- Stripe objects live in HETIBANK's vendor account; for this phase HETIBANK is the merchant of record
+  and the association account is free.
 - Billing is one row per `(agent_id, vendor_id)`, not explicitly per connection.
 - Webhook events can arrive out of order; no event-created ordering or reconciliation.
 - Real email/SMS delivery is still unverified.
@@ -44,8 +44,9 @@ Not finished:
 
 | Decision | Recommendation | Why |
 |---|---|---|
-| Stripe merchant | Association-owned Stripe account, or Stripe Connect if the marketplace collects and pays out | Do not put association revenue in HETIBANK's vendor account |
-| Connection billing | One subscription per active `(agent, vendor, connection)`; use `quantity` only when one agent can hold multiple simultaneous connections to the same vendor | Keeps entitlement row and invoice line unambiguous |
+| Stripe merchant | **HETIBANK vendor account for now** | HETIBANK bills the $10/MCP connection; the association account is free |
+| Connection billing | One subscription per agent, with `quantity` equal to active MCP connections | 3 connections = $30/month; avoids a separate subscription per connection |
+| Minimum to create a plugin | At least one active vendor/MCP connection | Account creation is free; plugin creation is gated on a vendor connection |
 | Contract types | `agent` and `vendor` | Separate the participant agreement from the vendor/data-access agreement |
 | Contract acceptance | Agent must accept both before plugin access | Billing alone does not create MLS/data-access permission |
 | Storage | Private R2, server-generated keys, short-lived signed downloads | Do not make contract PDFs public |
@@ -56,11 +57,12 @@ Not finished:
 
 ### Stripe
 
-Create in the association-owned account:
+Use HETIBANK's existing vendor account for now:
 
-- Product: `LVR Plugin Connection`
-- Price: `$10.00 USD / month`, recurring
-- Customer Portal: payment methods, invoices, cancel, update
+- Product/price: the existing $10/month MCP connection price.
+- One subscription per agent; `quantity` = number of active MCP connections.
+- Typical agent: 2–3 vendor connections → $20–$30/month.
+- Customer Portal: payment methods, invoices, cancel/update quantity.
 - Webhook endpoint: `https://<association-worker>/stripe/webhook`
 - Events:
   - `customer.subscription.created`
@@ -73,7 +75,7 @@ Create in the association-owned account:
   - `STRIPE_WEBHOOK_SECRET`
   - `STRIPE_PORTAL_CONFIGURATION_ID` (optional)
 
-Do not reuse HETIBANK's `acct_1U0XAM...` account or `STRIPE_SECRET_KEY`.
+Do not create an association-owned Stripe account for this phase. HETIBANK is merchant of record.
 
 ### Cloudflare
 
@@ -114,17 +116,34 @@ Rules:
 - Object key includes association, agent, vendor and kind, but never a user-supplied path.
 - Store SHA-256 and size; verify digest after upload.
 
-### `integrations` additions
+### `connections`
+
+One row per agent + vendor + MCP server. This is the unit that costs $10/month.
 
 ```sql
-ALTER TABLE integrations ADD COLUMN connection_id TEXT;
+CREATE TABLE connections (
+  connection_id TEXT PRIMARY KEY,
+  agent_id TEXT NOT NULL REFERENCES agents(agent_id),
+  vendor_id TEXT NOT NULL REFERENCES vendors(vendor_id),
+  mcp_server_id TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('pending','active','paused','revoked')),
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  UNIQUE (agent_id, vendor_id, mcp_server_id)
+);
+```
+
+### `subscriptions` / `integrations` additions
+
+```sql
 ALTER TABLE integrations ADD COLUMN stripe_price_id TEXT;
-ALTER TABLE integrations ADD COLUMN quantity INTEGER NOT NULL DEFAULT 1;
+ALTER TABLE integrations ADD COLUMN quantity INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE integrations ADD COLUMN last_event_created_at TEXT;
 ALTER TABLE integrations ADD COLUMN last_reconciled_at TEXT;
 ```
 
-Add a unique index for the billing key, for example `(agent_id, vendor_id, connection_id)`.
+`quantity` is the number of active connections on the agent's HETIBANK subscription. The agent's
+account remains free at zero connections; plugin creation requires at least one active connection.
 
 ## 6. API contracts
 
@@ -153,8 +172,9 @@ All routes server-side; admin routes require admin auth; agent routes require th
 ### Billing
 
 `POST /billing/checkout`
-- Server creates a Stripe Checkout Session for the selected connection.
-- `client_reference_id = connection_id`; metadata includes `agent_id`, `vendor_id`, `association_id`.
+- Server creates or updates one subscription for the agent.
+- `quantity` = number of active connections; `metadata.agent_id`/`association_id` identify the agent.
+- Enabling a vendor/MCP connection increments quantity; disabling one decrements it.
 - Returns the Stripe URL only.
 
 `POST /billing/portal`
@@ -168,14 +188,19 @@ All routes server-side; admin routes require admin auth; agent routes require th
 
 Login/signup gate:
 
+Account access is free. Allow **plugin creation/publishing** only when:
+
 ```text
-allow plugin access only when:
-  membership verified
-  agent contract accepted
-  vendor contract accepted (if required)
-  entitlement_active = 1
-  billing_status in (active, trialing)
+membership verified
+agent contract accepted
+at least one active vendor/MCP connection
+vendor contract accepted for each connected vendor
+entitlement_active = 1 for that connection
+billing_status in (active, trialing)
 ```
+
+A 3-connection agent pays $30/month. Removing all connections returns the account to the free state
+but blocks new plugin creation until a vendor is connected again.
 
 ## 7. Webhook changes
 
@@ -196,8 +221,8 @@ Add:
 
 ### Phase 0 — decisions and resources (0.5 day)
 
-- Confirm association Stripe account vs Connect.
-- Confirm one connection vs multiple per agent/vendor.
+- Confirm HETIBANK is merchant of record for this phase.
+- Confirm one subscription per agent with quantity = active MCP connections.
 - Create association Stripe product/price/webhook/portal.
 - Confirm R2 bucket and admin auth.
 
@@ -235,9 +260,10 @@ Add:
 
 Use this as the implementation instruction:
 
-> Work only in the `Platform-Economics/association-marketplace` repository. Do not modify HETIBANK,
-> AgentHouse, the association MCP, or any HETIBANK Stripe account. The target is the association
-> marketplace control plane and its Cloudflare resources.
+> Work only in the `Platform-Economics/association-marketplace` repository. Do not modify HETIBANK
+> application code, HETIBANK data, AgentHouse, or the association MCP. The target is the association
+> marketplace control plane and its Cloudflare resources. Billing uses HETIBANK's existing vendor
+> Stripe account; do not create an association-owned account.
 >
 > Implement private R2 contract storage and Stripe-owned billing as described in
 > `docs/STORAGE-BILLING-HANDOFF.md`.
@@ -247,7 +273,7 @@ Use this as the implementation instruction:
 > - Contract PDF max 20 MB; verify SHA-256; accepted versions immutable.
 > - Stripe handles customers, payment methods, invoices, cancellation and portal. The app never
 >   handles card data and never creates/cancels subscriptions directly.
-> - Use the association-owned Stripe account, not HETIBANK's vendor account.
+> - Use HETIBANK's vendor Stripe account for now; do not create an association-owned account.
 > - Webhook signature verification, event-id dedupe and event-created ordering are mandatory.
 > - Login reads D1 entitlement; do not call Stripe synchronously.
 > - Secrets stay in Cloudflare/Stripe; never in git, client code, logs or responses.
@@ -266,8 +292,10 @@ Use this as the implementation instruction:
 
 ## 10. Acceptance checklist
 
-- [ ] Association-owned Stripe account selected.
-- [ ] $10/month price created in that account.
+- [ ] HETIBANK merchant account confirmed.
+- [ ] $10/month price and per-agent quantity subscription model confirmed.
+- [ ] Account is free at zero connections; plugin creation blocked without a vendor.
+- [ ] 1 / 2 / 3 connection invoices are $10 / $20 / $30.
 - [ ] Webhook secret set; signature failure writes nothing.
 - [ ] Contract upload/download works; no public object access.
 - [ ] Accepted contract versions are immutable.
@@ -275,4 +303,4 @@ Use this as the implementation instruction:
 - [ ] Login gate requires membership + contracts + active entitlement.
 - [ ] Past-due/canceled subscription removes access.
 - [ ] Real email and SMS delivery verified with a consenting member.
-- [ ] No HETIBANK/AgentHouse keys, tables or domains used.
+- [ ] No HETIBANK application keys, tables or domains used; Stripe is explicitly the HETIBANK vendor account.
