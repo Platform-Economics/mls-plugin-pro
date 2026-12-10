@@ -1,0 +1,29 @@
+{
+  "servers": [
+    {
+      "id": "followupboss-mcp",
+      "url": "https://fub-mcp.zillow.com/",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "tools": [
+        "get-current-user",
+        "query_people",
+        "find_contact",
+        "get_tasks",
+        "get_appointments",
+        "get_deals",
+        "get_pipelines",
+        "query_smart_lists",
+        "get_my_daily_brief",
+        "get_leads_needing_followup",
+        "interaction_update",
+        "appointment_update",
+        "create_contact",
+        "render_deal_review",
+        "bulk_update_people",
+        "draft_message",
+        "log_call"
+      ]
+    }
+  ]
+}

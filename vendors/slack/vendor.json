@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "0.1.0",
+  "vendorId": "slack",
+  "name": "Slack",
+  "status": "pending",
+  "approvedBy": null,
+  "approvedAt": null,
+  "evidenceDigest": null,
+  "pricing": {
+    "perIntegrationMonthlyUsd": 10
+  },
+  "mcpServers": [
+    {
+      "id": "slack-mcp",
+      "url": "https://mcp.slack.com/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "tools": [
+        "slack_get_file_upload_url",
+        "slack_complete_file_upload"
+      ]
+    }
+  ],
+  "dataClasses": [],
+  "permittedUses": []
+}

@@ -1,0 +1,11 @@
+{
+  "servers": [
+    {
+      "id": "adobe-mcp",
+      "url": "https://mcp.adobeaemcloud.com/adobe/mcp/aem",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "tools": []
+    }
+  ]
+}

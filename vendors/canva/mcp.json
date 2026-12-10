@@ -1,0 +1,32 @@
+{
+  "servers": [
+    {
+      "id": "canva-mcp",
+      "url": "https://api.canva.com/connect/v1/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "tools": [
+        "search-designs",
+        "get-design",
+        "get-design-pages",
+        "generate-design",
+        "create-design",
+        "export-design",
+        "copy-design",
+        "merge-designs",
+        "import-design-from-url",
+        "upload-asset-from-url",
+        "get-assets",
+        "create-upload-url",
+        "autofill-design",
+        "search-brand-templates",
+        "list-brand-kits",
+        "comment-on-design",
+        "generate-image",
+        "remove-background",
+        "create-folder",
+        "resolve-shortlink"
+      ]
+    }
+  ]
+}

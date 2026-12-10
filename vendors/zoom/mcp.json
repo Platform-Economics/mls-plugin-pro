@@ -1,0 +1,24 @@
+{
+  "servers": [
+    {
+      "id": "zoom-mcp",
+      "url": "https://mcp.zoom.us/mcp/zoom/streamable",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "tools": [
+        "search",
+        "ask",
+        "search_meetings",
+        "meeting_create",
+        "meeting_update",
+        "meeting_delete",
+        "recordings_list",
+        "get_meeting_assets",
+        "get_recording_resource",
+        "get_file_content",
+        "create_new_file_with_markdown",
+        "capabilities_discover"
+      ]
+    }
+  ]
+}

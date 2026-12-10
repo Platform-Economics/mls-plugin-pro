@@ -1,0 +1,27 @@
+{
+  "servers": [
+    {
+      "id": "docusign-mcp",
+      "url": "https://mcp.docusign.com/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "tools": [
+        "createEnvelope",
+        "createEnvelopeWithDocuments",
+        "getEnvelope",
+        "getEnvelopes",
+        "updateEnvelope",
+        "updateEnvelopeRecipients",
+        "listRecipients",
+        "sendReminder",
+        "getTemplates",
+        "getUserInfo",
+        "getAllAgreements",
+        "getAgreementDetails",
+        "triggerWorkflow",
+        "generateAccessToken",
+        "searchDocusignDocs"
+      ]
+    }
+  ]
+}

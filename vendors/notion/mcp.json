@@ -1,0 +1,19 @@
+{
+  "servers": [
+    {
+      "id": "notion-mcp",
+      "url": "https://mcp.notion.com/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "tools": [
+        "notion-search",
+        "notion-connector-search",
+        "notion-query-data-sources",
+        "notion-create-pages",
+        "notion-update-page",
+        "notion-create-comment",
+        "notion-create-file-upload"
+      ]
+    }
+  ]
+}

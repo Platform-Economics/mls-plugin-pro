@@ -1,0 +1,14 @@
+{
+  "servers": [
+    {
+      "id": "slack-mcp",
+      "url": "https://mcp.slack.com/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "tools": [
+        "slack_get_file_upload_url",
+        "slack_complete_file_upload"
+      ]
+    }
+  ]
+}

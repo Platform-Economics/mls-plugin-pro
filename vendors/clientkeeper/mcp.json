@@ -1,0 +1,11 @@
+{
+  "servers": [
+    {
+      "id": "clientkeeper-mcp",
+      "url": "https://mcp.clientkeepercrm.com/api/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "tools": []
+    }
+  ]
+}

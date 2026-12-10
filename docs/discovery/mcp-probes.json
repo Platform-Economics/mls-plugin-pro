@@ -1,0 +1,513 @@
+﻿[
+  {
+    "url": "https://fub-mcp.zillow.com/",
+    "probedAt": "2026-12-10T02:58:38.356Z",
+    "reachable": true,
+    "initialize": {
+      "status": 401,
+      "ok": false
+    },
+    "tools": {
+      "status": null,
+      "ok": false,
+      "names": []
+    },
+    "authChallenge": "Bearer resource_metadata=\"https://fub-mcp.zillow.com/.well-known/oauth-protected-resource\"",
+    "serverInfo": null,
+    "protocolVersion": null,
+    "transport": "unknown",
+    "notes": [
+      "endpoint exists but requires authentication; tools were NOT discovered"
+    ],
+    "bodyPreview": ""
+  },
+  {
+    "url": "https://api.cloze.com/v1/mcp",
+    "probedAt": "2026-12-10T02:58:38.746Z",
+    "reachable": true,
+    "initialize": {
+      "status": 401,
+      "ok": false
+    },
+    "tools": {
+      "status": null,
+      "ok": false,
+      "names": []
+    },
+    "authChallenge": null,
+    "serverInfo": null,
+    "protocolVersion": null,
+    "transport": "json",
+    "notes": [
+      "endpoint exists but requires authentication; tools were NOT discovered"
+    ],
+    "bodyPreview": "{\"errorcode\":1,\"message\":\"The API key was not found\"}"
+  },
+  {
+    "url": "https://api.boldtrail.com/crm/mcp",
+    "probedAt": "2026-12-10T02:58:39.044Z",
+    "reachable": true,
+    "initialize": {
+      "status": 401,
+      "ok": false
+    },
+    "tools": {
+      "status": null,
+      "ok": false,
+      "names": []
+    },
+    "authChallenge": "Bearer resource_metadata=\"https://api.boldtrail.com/.well-known/oauth-protected-resource/crm/mcp\", error=\"invalid_token\"",
+    "serverInfo": null,
+    "protocolVersion": null,
+    "transport": "json",
+    "notes": [
+      "endpoint exists but requires authentication; tools were NOT discovered"
+    ],
+    "bodyPreview": "{\"message\":\"User is not authorized to access this resource with an explicit deny in an identity-based policy\"}"
+  },
+  {
+    "url": "https://mcp.lofty.com/mcp",
+    "probedAt": "2026-12-10T02:58:39.516Z",
+    "reachable": true,
+    "initialize": {
+      "status": 200,
+      "ok": true
+    },
+    "tools": {
+      "status": 200,
+      "ok": true,
+      "names": [
+        "bulk_lead_action",
+        "create_saved_search",
+        "delete_saved_search",
+        "generate_lead_insight",
+        "manage_feature_areas",
+        "manage_leads",
+        "manage_page_seo",
+        "manage_sales_agent",
+        "manage_tasks",
+        "manage_team_config",
+        "manage_transactions",
+        "manage_webhooks",
+        "notify_agent",
+        "pause_saved_searches",
+        "resume_saved_searches",
+        "search_feature_areas",
+        "search_lead_activities",
+        "search_lead_insights",
+        "search_leads",
+        "search_listings",
+        "search_sales_agent",
+        "search_site_analytics",
+        "search_site_audit",
+        "search_tasks",
+        "search_team_config",
+        "search_transactions",
+        "search_webhooks",
+        "send_feedback",
+        "send_message",
+        "start_free_trial",
+        "update_saved_search"
+      ]
+    },
+    "authChallenge": null,
+    "serverInfo": {
+      "name": "lofty-openapi-mcp",
+      "version": "0.1.0"
+    },
+    "protocolVersion": "2025-06-18",
+    "transport": "json",
+    "notes": []
+  },
+  {
+    "url": "https://mcp.clientkeepercrm.com/api/mcp",
+    "probedAt": "2026-12-10T02:58:39.861Z",
+    "reachable": true,
+    "initialize": {
+      "status": 401,
+      "ok": false
+    },
+    "tools": {
+      "status": null,
+      "ok": false,
+      "names": []
+    },
+    "authChallenge": "Bearer scope=\"crm:read crm:write\", resource_metadata=\"https://mcp.clientkeepercrm.com/.well-known/oauth-protected-resource/api/mcp\"",
+    "serverInfo": null,
+    "protocolVersion": null,
+    "transport": "json",
+    "notes": [
+      "endpoint exists but requires authentication; tools were NOT discovered"
+    ],
+    "bodyPreview": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32001,\"message\":\"Unauthorized: authentication required.\",\"data\":{\"www_authenticate\":\"Bearer scope=\\\"crm:read crm:write\\\", resource_metadata=\\\"https://mcp.clientkeepercrm.com/.well-known/oauth-protected-resource/api/mcp\\\"\"}},\"_meta\":{\"mcp/www_authenticate\":"
+  },
+  {
+    "url": "https://mcp.docusign.com/mcp",
+    "probedAt": "2026-12-10T02:58:40.136Z",
+    "reachable": true,
+    "initialize": {
+      "status": 401,
+      "ok": false
+    },
+    "tools": {
+      "status": null,
+      "ok": false,
+      "names": []
+    },
+    "authChallenge": "Bearer realm=\"https://mcp.docusign.com/mcp\", resource_metadata=\"https://mcp.docusign.com/.well-known/oauth-protected-resource\"",
+    "serverInfo": null,
+    "protocolVersion": null,
+    "transport": "unknown",
+    "notes": [
+      "endpoint exists but requires authentication; tools were NOT discovered"
+    ],
+    "bodyPreview": "Jwt is missing"
+  },
+  {
+    "url": "https://gmailmcp.googleapis.com/mcp/v1",
+    "probedAt": "2026-12-10T02:58:40.883Z",
+    "reachable": true,
+    "initialize": {
+      "status": 200,
+      "ok": true
+    },
+    "tools": {
+      "status": 200,
+      "ok": true,
+      "names": [
+        "create_draft",
+        "update_draft",
+        "send_message",
+        "reply",
+        "forward",
+        "list_drafts",
+        "get_draft",
+        "get_thread",
+        "get_message",
+        "search_threads",
+        "label_thread",
+        "unlabel_thread",
+        "apply_sensitive_thread_label",
+        "trash_thread",
+        "untrash_thread",
+        "mark_thread_spam",
+        "unmark_thread_spam",
+        "list_labels",
+        "label_message",
+        "update_message_labels",
+        "unlabel_message",
+        "apply_sensitive_message_label",
+        "trash_message",
+        "untrash_message",
+        "mark_message_spam",
+        "unmark_message_spam",
+        "create_label",
+        "create_filter",
+        "update_label",
+        "list_filters"
+      ]
+    },
+    "authChallenge": null,
+    "serverInfo": {
+      "name": "StatelessServer",
+      "version": "ESF"
+    },
+    "protocolVersion": "2025-06-18",
+    "transport": "json",
+    "notes": []
+  },
+  {
+    "url": "https://calendarmcp.googleapis.com/mcp/v1",
+    "probedAt": "2026-12-10T02:58:41.321Z",
+    "reachable": true,
+    "initialize": {
+      "status": 200,
+      "ok": true
+    },
+    "tools": {
+      "status": 200,
+      "ok": true,
+      "names": [
+        "list_events",
+        "get_event",
+        "list_calendars",
+        "suggest_time",
+        "create_event",
+        "update_event",
+        "delete_event",
+        "respond_to_event",
+        "search_events"
+      ]
+    },
+    "authChallenge": null,
+    "serverInfo": {
+      "name": "StatelessServer",
+      "version": "ESF"
+    },
+    "protocolVersion": "2025-06-18",
+    "transport": "json",
+    "notes": []
+  },
+  {
+    "url": "https://drivemcp.googleapis.com/mcp/v1",
+    "probedAt": "2026-12-10T02:58:41.720Z",
+    "reachable": true,
+    "initialize": {
+      "status": 200,
+      "ok": true
+    },
+    "tools": {
+      "status": 200,
+      "ok": true,
+      "names": [
+        "add_comment_reply",
+        "copy_file",
+        "create_file",
+        "download_file_content",
+        "get_file_metadata",
+        "get_file_permissions",
+        "get_shared_drive_metadata",
+        "list_file_revisions",
+        "list_recent_files",
+        "list_shared_drives",
+        "read_file_content",
+        "request_access",
+        "resolve_comment_thread",
+        "search_files",
+        "share_file",
+        "trash_file",
+        "update_file",
+        "upload_file_revision"
+      ]
+    },
+    "authChallenge": null,
+    "serverInfo": {
+      "name": "StatelessServer",
+      "version": "ESF"
+    },
+    "protocolVersion": "2025-06-18",
+    "transport": "json",
+    "notes": []
+  },
+  {
+    "url": "https://mcp.calendly.com/",
+    "probedAt": "2026-12-10T02:58:42.437Z",
+    "reachable": true,
+    "initialize": {
+      "status": 401,
+      "ok": false
+    },
+    "tools": {
+      "status": null,
+      "ok": false,
+      "names": []
+    },
+    "authChallenge": "Bearer resource_metadata=\"https://mcp.calendly.com/.well-known/oauth-protected-resource\"",
+    "serverInfo": null,
+    "protocolVersion": null,
+    "transport": "unknown",
+    "notes": [
+      "endpoint exists but requires authentication; tools were NOT discovered"
+    ],
+    "bodyPreview": ""
+  },
+  {
+    "url": "https://mcp.slack.com/mcp",
+    "probedAt": "2026-12-10T02:58:42.632Z",
+    "reachable": true,
+    "initialize": {
+      "status": 401,
+      "ok": false
+    },
+    "tools": {
+      "status": null,
+      "ok": false,
+      "names": []
+    },
+    "authChallenge": "Bearer resource_metadata=\"https://mcp.slack.com/.well-known/oauth-protected-resource\"",
+    "serverInfo": null,
+    "protocolVersion": null,
+    "transport": "json",
+    "notes": [
+      "endpoint exists but requires authentication; tools were NOT discovered"
+    ],
+    "bodyPreview": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32001,\"message\":\"missing_authorization_header\"}}"
+  },
+  {
+    "url": "https://mcp.zoom.us/mcp/zoom/streamable",
+    "probedAt": "2026-12-10T02:58:42.867Z",
+    "reachable": true,
+    "initialize": {
+      "status": 401,
+      "ok": false
+    },
+    "tools": {
+      "status": null,
+      "ok": false,
+      "names": []
+    },
+    "authChallenge": "Bearer resource_metadata=\"https://zoom.us/.well-known/oauth-protected-resource/mcp/zoom/streamable\"",
+    "serverInfo": null,
+    "protocolVersion": null,
+    "transport": "json",
+    "notes": [
+      "endpoint exists but requires authentication; tools were NOT discovered"
+    ],
+    "bodyPreview": "{\"error\":{\"code\":-32003,\"message\":\"Access token is required\"},\"id\":1,\"jsonrpc\":\"2.0\"}"
+  },
+  {
+    "url": "https://mcp.dropbox.com/mcp",
+    "probedAt": "2026-12-10T02:58:43.043Z",
+    "reachable": true,
+    "initialize": {
+      "status": 401,
+      "ok": false
+    },
+    "tools": {
+      "status": null,
+      "ok": false,
+      "names": []
+    },
+    "authChallenge": "Bearer resource_metadata=\"https://mcp.dropbox.com/.well-known/oauth-protected-resource/mcp\", error=\"invalid_token\", error_description=\"missing bearer token\"",
+    "serverInfo": null,
+    "protocolVersion": null,
+    "transport": "unknown",
+    "notes": [
+      "endpoint exists but requires authentication; tools were NOT discovered"
+    ],
+    "bodyPreview": "missing bearer token\n"
+  },
+  {
+    "url": "https://mcp.box.com",
+    "probedAt": "2026-12-10T02:58:43.397Z",
+    "reachable": true,
+    "initialize": {
+      "status": 401,
+      "ok": false
+    },
+    "tools": {
+      "status": null,
+      "ok": false,
+      "names": []
+    },
+    "authChallenge": "Bearer realm=\"Service\", error=\"invalid_request\", error_description=\"The access token was not found.\", resource_metadata=\"https://mcp.box.com/.well-known/oauth-protected-resource\"",
+    "serverInfo": null,
+    "protocolVersion": null,
+    "transport": "unknown",
+    "notes": [
+      "endpoint exists but requires authentication; tools were NOT discovered"
+    ],
+    "bodyPreview": ""
+  },
+  {
+    "url": "https://mcp.notion.com/mcp",
+    "probedAt": "2026-12-10T02:58:43.956Z",
+    "reachable": true,
+    "initialize": {
+      "status": 401,
+      "ok": false
+    },
+    "tools": {
+      "status": null,
+      "ok": false,
+      "names": []
+    },
+    "authChallenge": "Bearer realm=\"OAuth\", resource_metadata=\"https://mcp.notion.com/.well-known/oauth-protected-resource/mcp\", scope=\"default\"",
+    "serverInfo": null,
+    "protocolVersion": null,
+    "transport": "unknown",
+    "notes": [
+      "endpoint exists but requires authentication; tools were NOT discovered"
+    ],
+    "bodyPreview": ""
+  },
+  {
+    "url": "https://api.canva.com/connect/v1/mcp",
+    "probedAt": "2026-12-10T02:58:44.142Z",
+    "reachable": true,
+    "initialize": {
+      "status": 401,
+      "ok": false
+    },
+    "tools": {
+      "status": null,
+      "ok": false,
+      "names": []
+    },
+    "authChallenge": "Bearer resource_metadata=\"https://api.canva.com/.well-known/oauth-protected-resource/connect/v1/mcp\", scope=\"profile:read design:meta:read design:content:write design:content:read folder:read folder:write brandtemplate:content:read brandtemplate:meta:read brandtemplate:content:write comment:write comment:read asset:read asset:write brandkit:read help:answers:read help:answers:write\"",
+    "serverInfo": null,
+    "protocolVersion": null,
+    "transport": "unknown",
+    "notes": [
+      "endpoint exists but requires authentication; tools were NOT discovered"
+    ],
+    "bodyPreview": ""
+  },
+  {
+    "url": "https://mcp.adobeaemcloud.com/adobe/mcp/aem",
+    "probedAt": "2026-12-10T02:58:44.268Z",
+    "reachable": true,
+    "initialize": {
+      "status": 401,
+      "ok": false
+    },
+    "tools": {
+      "status": null,
+      "ok": false,
+      "names": []
+    },
+    "authChallenge": "Bearer realm=\"oauth.adobeaemcloud.com\", resource_metadata=\"https://mcp.adobeaemcloud.com/.well-known/oauth-protected-resource/adobe/mcp/aem\", error=\"invalid_request\", error_description=\"Authorization header is required\"",
+    "serverInfo": null,
+    "protocolVersion": null,
+    "transport": "json",
+    "notes": [
+      "endpoint exists but requires authentication; tools were NOT discovered"
+    ],
+    "bodyPreview": "{\n      \"jsonrpc\": \"2.0\",\n      \"error\": {\n        \"code\": 401,\n        \"message\": \"Authorization header is required\",\n        \"data\": {\n          \"requestId\": \"f69a981c-c9ee-476a-a006-37e00d438a8b\"\n        }\n      },\n      \"id\": null\n    }"
+  },
+  {
+    "url": "https://app.pedra.ai/mcp",
+    "probedAt": "2026-12-10T02:58:44.408Z",
+    "reachable": true,
+    "initialize": {
+      "status": 401,
+      "ok": false
+    },
+    "tools": {
+      "status": null,
+      "ok": false,
+      "names": []
+    },
+    "authChallenge": "Bearer resource_metadata=\"https://app.pedra.ai/.well-known/oauth-protected-resource\"",
+    "serverInfo": null,
+    "protocolVersion": null,
+    "transport": "json",
+    "notes": [
+      "endpoint exists but requires authentication; tools were NOT discovered"
+    ],
+    "bodyPreview": "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32001,\"message\":\"Authentication required — connect your Pedra account.\"}}"
+  },
+  {
+    "url": "https://www.quickstage.io/api/mcp",
+    "probedAt": "2026-12-10T02:58:44.692Z",
+    "reachable": true,
+    "initialize": {
+      "status": 401,
+      "ok": false
+    },
+    "tools": {
+      "status": null,
+      "ok": false,
+      "names": []
+    },
+    "authChallenge": "Bearer resource_metadata=\"https://www.quickstage.io/.well-known/oauth-protected-resource/api/mcp\", error=\"invalid_token\", scope=\"quickstage:read\", error_description=\"Connect using your QuickStage email.\"",
+    "serverInfo": null,
+    "protocolVersion": null,
+    "transport": "json",
+    "notes": [
+      "endpoint exists but requires authentication; tools were NOT discovered"
+    ],
+    "bodyPreview": "{\"error\":\"invalid_token\",\"error_description\":\"Connect using your QuickStage email.\"}"
+  }
+]
+

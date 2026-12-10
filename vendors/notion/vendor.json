@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "0.1.0",
+  "vendorId": "notion",
+  "name": "Notion",
+  "status": "pending",
+  "approvedBy": null,
+  "approvedAt": null,
+  "evidenceDigest": null,
+  "pricing": {
+    "perIntegrationMonthlyUsd": 10
+  },
+  "mcpServers": [
+    {
+      "id": "notion-mcp",
+      "url": "https://mcp.notion.com/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "tools": [
+        "notion-search",
+        "notion-connector-search",
+        "notion-query-data-sources",
+        "notion-create-pages",
+        "notion-update-page",
+        "notion-create-comment",
+        "notion-create-file-upload"
+      ]
+    }
+  ],
+  "dataClasses": [],
+  "permittedUses": []
+}

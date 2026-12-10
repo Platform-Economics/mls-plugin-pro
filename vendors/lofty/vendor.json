@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "0.1.0",
+  "vendorId": "lofty",
+  "name": "Lofty",
+  "status": "pending",
+  "approvedBy": null,
+  "approvedAt": null,
+  "evidenceDigest": null,
+  "pricing": {
+    "perIntegrationMonthlyUsd": 10
+  },
+  "mcpServers": [
+    {
+      "id": "lofty-mcp",
+      "url": "https://mcp.lofty.com/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "tools": [
+        "bulk_lead_action",
+        "create_saved_search",
+        "delete_saved_search",
+        "generate_lead_insight",
+        "manage_feature_areas",
+        "manage_leads",
+        "manage_page_seo",
+        "manage_sales_agent",
+        "manage_tasks",
+        "manage_team_config",
+        "manage_transactions",
+        "manage_webhooks",
+        "notify_agent",
+        "pause_saved_searches",
+        "resume_saved_searches",
+        "search_feature_areas",
+        "search_lead_activities",
+        "search_lead_insights",
+        "search_leads",
+        "search_listings",
+        "search_sales_agent",
+        "search_site_analytics",
+        "search_site_audit",
+        "search_tasks",
+        "search_team_config",
+        "search_transactions",
+        "search_webhooks",
+        "send_feedback",
+        "send_message",
+        "start_free_trial",
+        "update_saved_search"
+      ]
+    }
+  ],
+  "dataClasses": [],
+  "permittedUses": []
+}

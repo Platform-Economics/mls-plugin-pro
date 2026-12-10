@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "0.1.0",
+  "vendorId": "boldtrail",
+  "name": "BoldTrail",
+  "status": "pending",
+  "approvedBy": null,
+  "approvedAt": null,
+  "evidenceDigest": null,
+  "pricing": {
+    "perIntegrationMonthlyUsd": 10
+  },
+  "mcpServers": [
+    {
+      "id": "boldtrail-mcp",
+      "url": "https://api.boldtrail.com/crm/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "tools": []
+    }
+  ],
+  "dataClasses": [],
+  "permittedUses": []
+}

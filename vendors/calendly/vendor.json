@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "0.1.0",
+  "vendorId": "calendly",
+  "name": "Calendly",
+  "status": "pending",
+  "approvedBy": null,
+  "approvedAt": null,
+  "evidenceDigest": null,
+  "pricing": {
+    "perIntegrationMonthlyUsd": 10
+  },
+  "mcpServers": [
+    {
+      "id": "calendly-mcp",
+      "url": "https://mcp.calendly.com/",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "tools": [
+        "event_types-list_event_types",
+        "event_types-list_event_type_available_times",
+        "meetings-list_events",
+        "meetings-get_event",
+        "meetings-cancel_event",
+        "meetings-create_invitee",
+        "meetings-list_event_invitees",
+        "availability-list_user_availability_schedules",
+        "availability-list_user_busy_times",
+        "scheduling_links-create_single_use_scheduling_link",
+        "users-get_current_user",
+        "contacts-list_contacts"
+      ]
+    }
+  ],
+  "dataClasses": [],
+  "permittedUses": []
+}

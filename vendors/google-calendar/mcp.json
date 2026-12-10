@@ -1,0 +1,21 @@
+{
+  "servers": [
+    {
+      "id": "google-calendar-mcp",
+      "url": "https://calendarmcp.googleapis.com/mcp/v1",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "tools": [
+        "list_events",
+        "get_event",
+        "list_calendars",
+        "suggest_time",
+        "create_event",
+        "update_event",
+        "delete_event",
+        "respond_to_event",
+        "search_events"
+      ]
+    }
+  ]
+}

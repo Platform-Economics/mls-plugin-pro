@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "0.1.0",
+  "vendorId": "clientkeeper",
+  "name": "Client Keeper",
+  "status": "pending",
+  "approvedBy": null,
+  "approvedAt": null,
+  "evidenceDigest": null,
+  "pricing": {
+    "perIntegrationMonthlyUsd": 10
+  },
+  "mcpServers": [
+    {
+      "id": "clientkeeper-mcp",
+      "url": "https://mcp.clientkeepercrm.com/api/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "tools": []
+    }
+  ],
+  "dataClasses": [],
+  "permittedUses": []
+}

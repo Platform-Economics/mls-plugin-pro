@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "0.1.0",
+  "vendorId": "docusign",
+  "name": "DocuSign",
+  "status": "pending",
+  "approvedBy": null,
+  "approvedAt": null,
+  "evidenceDigest": null,
+  "pricing": {
+    "perIntegrationMonthlyUsd": 10
+  },
+  "mcpServers": [
+    {
+      "id": "docusign-mcp",
+      "url": "https://mcp.docusign.com/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "tools": [
+        "createEnvelope",
+        "createEnvelopeWithDocuments",
+        "getEnvelope",
+        "getEnvelopes",
+        "updateEnvelope",
+        "updateEnvelopeRecipients",
+        "listRecipients",
+        "sendReminder",
+        "getTemplates",
+        "getUserInfo",
+        "getAllAgreements",
+        "getAgreementDetails",
+        "triggerWorkflow",
+        "generateAccessToken",
+        "searchDocusignDocs"
+      ]
+    }
+  ],
+  "dataClasses": [],
+  "permittedUses": []
+}

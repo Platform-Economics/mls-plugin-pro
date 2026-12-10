@@ -1,0 +1,11 @@
+{
+  "servers": [
+    {
+      "id": "boldtrail-mcp",
+      "url": "https://api.boldtrail.com/crm/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "tools": []
+    }
+  ]
+}

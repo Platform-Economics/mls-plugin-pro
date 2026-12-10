@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "0.1.0",
+  "vendorId": "google-drive",
+  "name": "Google Drive",
+  "status": "pending",
+  "approvedBy": null,
+  "approvedAt": null,
+  "evidenceDigest": null,
+  "pricing": {
+    "perIntegrationMonthlyUsd": 10
+  },
+  "mcpServers": [
+    {
+      "id": "google-drive-mcp",
+      "url": "https://drivemcp.googleapis.com/mcp/v1",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "tools": [
+        "add_comment_reply",
+        "copy_file",
+        "create_file",
+        "download_file_content",
+        "get_file_metadata",
+        "get_file_permissions",
+        "get_shared_drive_metadata",
+        "list_file_revisions",
+        "list_recent_files",
+        "list_shared_drives",
+        "read_file_content",
+        "request_access",
+        "resolve_comment_thread",
+        "search_files",
+        "share_file",
+        "trash_file",
+        "update_file",
+        "upload_file_revision"
+      ]
+    }
+  ],
+  "dataClasses": [],
+  "permittedUses": []
+}

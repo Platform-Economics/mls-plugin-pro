@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "0.1.0",
+  "vendorId": "adobe",
+  "name": "Adobe",
+  "status": "pending",
+  "approvedBy": null,
+  "approvedAt": null,
+  "evidenceDigest": null,
+  "pricing": {
+    "perIntegrationMonthlyUsd": 10
+  },
+  "mcpServers": [
+    {
+      "id": "adobe-mcp",
+      "url": "https://mcp.adobeaemcloud.com/adobe/mcp/aem",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "tools": []
+    }
+  ],
+  "dataClasses": [],
+  "permittedUses": []
+}

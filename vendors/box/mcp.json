@@ -1,0 +1,33 @@
+{
+  "servers": [
+    {
+      "id": "box-mcp",
+      "url": "https://mcp.box.com",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "tools": [
+        "who_am_i",
+        "get_file_content",
+        "get_file_details",
+        "get_folder_details",
+        "list_folder_content_by_folder_id",
+        "search_files_keyword",
+        "search_files_metadata",
+        "search_folders_by_name",
+        "upload_file",
+        "create_folder",
+        "copy_file",
+        "list_hubs",
+        "get_hub_details",
+        "ai_qa_single_file",
+        "ai_qa_multi_file",
+        "ai_qa_hub",
+        "list_docgen_templates",
+        "create_docgen_batch",
+        "add_file_shared_link",
+        "create_collaboration",
+        "list_tasks"
+      ]
+    }
+  ]
+}

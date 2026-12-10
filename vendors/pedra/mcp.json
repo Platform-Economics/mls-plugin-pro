@@ -1,0 +1,30 @@
+{
+  "servers": [
+    {
+      "id": "pedra-mcp",
+      "url": "https://app.pedra.ai/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "tools": [
+        "pedra_furnish",
+        "pedra_furnish_same_room",
+        "pedra_empty_room",
+        "pedra_renovation",
+        "pedra_edit_via_prompt",
+        "pedra_remove_object",
+        "pedra_enhance",
+        "pedra_correct_perspective",
+        "pedra_sky_blue",
+        "pedra_blur",
+        "pedra_create_video",
+        "pedra_credits",
+        "pedra_list_properties",
+        "pedra_list_property_images",
+        "pedra_create_upload_link",
+        "pedra_create_virtual_tour",
+        "pedra_get_virtual_tour",
+        "pedra_social_post"
+      ]
+    }
+  ]
+}

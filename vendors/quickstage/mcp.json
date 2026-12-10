@@ -1,0 +1,11 @@
+{
+  "servers": [
+    {
+      "id": "quickstage-mcp",
+      "url": "https://www.quickstage.io/api/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "tools": []
+    }
+  ]
+}
