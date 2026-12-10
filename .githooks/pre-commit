@@ -1,0 +1,16 @@
+#!/bin/sh
+# Refuse a commit that would publish a credential.
+#
+# Enable once per clone:
+#   git config core.hooksPath .githooks
+#
+# This repository is public, so a leaked value is effectively permanent. The
+# scan inspects exactly the files in the commit (staged), and prints no secret.
+
+node tools/check-secrets.mjs
+status=$?
+if [ "$status" -ne 0 ]; then
+  echo "pre-commit: blocked by tools/check-secrets.mjs" >&2
+  exit "$status"
+fi
+exit 0

@@ -1,0 +1,32 @@
+#!/bin/sh
+# Refuse a direct push to a protected branch.
+#
+# Changes reach `main` only through a reviewed pull request. Server-side branch
+# protection is the real control, but it needs an admin-scoped token (see
+# docs/BRANCHING-AND-SECRETS.md); this hook enforces the same rule locally so a
+# push cannot slip through by accident in the meantime.
+#
+# Enable once per clone:
+#   git config core.hooksPath .githooks
+#
+# Deliberate override, for a bootstrap or a documented emergency:
+#   ALLOW_MAIN_PUSH=1 git push origin main
+
+protected="main"
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/"$protected")
+      if [ "${ALLOW_MAIN_PUSH:-0}" != "1" ]; then
+        echo "" >&2
+        echo "pre-push: direct push to '$protected' is blocked." >&2
+        echo "  Open a pull request and get one approving review instead." >&2
+        echo "  Override only when deliberate: ALLOW_MAIN_PUSH=1 git push origin ${protected}" >&2
+        echo "" >&2
+        exit 1
+      fi
+      ;;
+  esac
+done
+
+exit 0
