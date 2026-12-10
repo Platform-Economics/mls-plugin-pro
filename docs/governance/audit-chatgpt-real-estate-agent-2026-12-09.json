@@ -1,0 +1,29 @@
+{
+  "auditId": "audit-chatgpt-real-estate-agent-2026-12-09",
+  "subject": "ChatGPT plugin: Real Estate Agent (OpenAI, v1.0.1)",
+  "subjectRef": "https://chatgpt.com/plugins/plugins_6b0e1de3428c8191968e3b99cd999547",
+  "rulesetDigest": "rules.json 2026-12-09 (20 published rules)",
+  "notes": "Surface audit. Evidence available from outside the product is limited to the public listing (8 skills, capabilities, works-with list) and the partner MCP servers probed directly (tools/list where the server answered). What a user actually sees rendered inside ChatGPT is not observable, so rules that depend on rendered output are recorded as not_verifiable rather than assumed to pass. That ratio is itself the finding.",
+  "findings": [
+    { "ruleId": "GR-001", "result": "not_verifiable", "evidence": "The listing exposes no association approval state. Whether display is gated on an approved feed policy cannot be seen from outside." },
+    { "ruleId": "GR-002", "result": "not_verifiable", "evidence": "Cannot observe whether a listing missing attribution is dropped or rendered with blanks; no listing view is reachable without an authenticated session." },
+    { "ruleId": "GR-003", "result": "not_verifiable", "evidence": "InternetEntireListingDisplayYN handling is internal. The plugin description mentions comparing homes and local market trends but not display-permission gating." },
+    { "ruleId": "GR-004", "result": "not_verifiable", "evidence": "No rendered listing is observable, so address/photo withholding behaviour cannot be checked." },
+    { "ruleId": "GR-005", "result": "not_verifiable", "evidence": "Source, broker, agent and contact attribution are not visible in the public surface." },
+    { "ruleId": "GR-006", "result": "not_verifiable", "evidence": "No IDX icon, disclosure text or copyright line is exposed anywhere on the listing or the marketing page." },
+    { "ruleId": "GR-007", "result": "not_verifiable", "evidence": "Approved status filtering is internal; the surface does not state which listing statuses it will show." },
+    { "ruleId": "GR-008", "result": "not_verifiable", "evidence": "No result-set limit is documented on the plugin listing." },
+    { "ruleId": "GR-009", "result": "not_verifiable", "evidence": "Cache age is not exposed by the plugin or by the Zillow/FUB MCP server." },
+    { "ruleId": "GR-010", "result": "fail", "evidence": "The plugin advertises CRM write behaviour: skill 4 is 'Follow up with leads and manage CRM', and it connects five CRM vendors whose MCP servers expose write tools - Lofty manage_leads and bulk_lead_action, Follow Up Boss create_contact and bulk_update_people, Cloze person_add and person_change, BoldTrail crm:contacts:create and crm:contacts:update per its OAuth scopes. No association enablement record exists for this plugin." },
+    { "ruleId": "GR-011", "result": "fail", "evidence": "The Contracts & Transactions category connects DocuSign (createEnvelope, createEnvelopeWithDocuments, updateEnvelopeRecipients, triggerWorkflow) and BoldTrail BackOffice. No association enablement record exists for this plugin." },
+    { "ruleId": "GR-012", "result": "not_verifiable", "evidence": "The hosts contacted for listing images are not disclosed; partner MCP servers are reached on vendor domains but display assets are separate." },
+    { "ruleId": "GR-013", "result": "not_verifiable", "evidence": "There is no approved write-tool list for this plugin to check against, and its write tools are not enumerated publicly." },
+    { "ruleId": "GR-014", "result": "not_verifiable", "evidence": "No denied-capability list exists for this plugin, so there is nothing to cross-check. Absence of a list is not compliance." },
+    { "ruleId": "GR-015", "result": "not_applicable", "evidence": "The plugin has no brokerage policy layer; the rule governs a relationship that does not exist here." },
+    { "ruleId": "GR-016", "result": "not_verifiable", "evidence": "Display URL validation happens server-side and is not observable from the public surface." },
+    { "ruleId": "GR-017", "result": "not_verifiable", "evidence": "Skills 'Build a client site' and 'Build my buyer's home search site' imply sharing with clients, but whether invitations are gated by a policy flag cannot be seen." },
+    { "ruleId": "GR-018", "result": "fail", "evidence": "No association source agreement is recorded for this plugin: the R2 bucket lvr-governance-documents is empty and rule_sources contains no present association-contract entry. The plugin is offered to any user with no recorded agreement behind it." },
+    { "ruleId": "GR-019", "result": "not_applicable", "evidence": "The plugin does not use this marketplace's association member service, so the boundary it protects is not in play." },
+    { "ruleId": "GR-020", "result": "not_verifiable", "evidence": "Sign-in and identity proof occur inside ChatGPT and behind /auth/login; the public surface shows neither." }
+  ]
+}

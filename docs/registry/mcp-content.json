@@ -1,0 +1,125 @@
+{
+  "_note": "Editorial copy for the vendor registry. Facts (endpoint, transport, auth, availability, tools, probe results) come from vendors/<id>/vendor.json and docs/discovery/vendor-classification.json; the title, summary and details here are written copy. Both are merged by tools/seed-vendor-registry.mjs.",
+  "vendors": {
+    "followupboss": {
+      "title": "Follow Up Boss MCP",
+      "summary": "Work the Follow Up Boss CRM from an AI client: people, tasks, appointments, deals and pipelines.",
+      "details": "Follow Up Boss documents a custom-connector URL for its MCP server, which is hosted on zillow.com because Zillow owns Follow Up Boss. The server exposes roughly seventeen tools across contacts, tasks, appointments, deals, pipelines and daily briefs, including write tools such as create_contact and bulk_update_people. An account admin must enable it under Admin > MCP Settings before a client can connect, and every call runs against the authorising agent's own Follow Up Boss account."
+    },
+    "cloze": {
+      "title": "Cloze MCP",
+      "summary": "Search and change Cloze people, notes, projects and timelines from an AI assistant.",
+      "details": "Cloze publishes a remote MCP endpoint for OAuth-capable clients and also ships official connectors for Claude and ChatGPT. Its tool set covers people (find, add, change, count), notes, to-dos, the timeline, drafts and projects, and it already bridges to other products through project_send_to_cloudcma, project_send_to_homespotter and canva_create_designs. The server requires Cloze Business Platinum or above, and Cloze's own changelog still labels it beta."
+    },
+    "boldtrail": {
+      "title": "BoldTrail CRM MCP",
+      "summary": "Read and write BoldTrail CRM contacts, users, entities and listings from an AI client.",
+      "details": "BoldTrail's helpdesk documents a CRM MCP server that authorises against the user's own BoldTrail login and adds no separate fee, published under an as-is disclaimer with no tool names listed. The endpoint's OAuth metadata enumerates fine-grained scopes for contacts, private contacts, users, entities, transactions and listings, which is the clearest description of what the server can do. This is the CRM surface only: the plugin's second BoldTrail entry, BackOffice, covers transactions and was announced as early access."
+    },
+    "lofty": {
+      "title": "Lofty CRM",
+      "summary": "Thirty-one tools for Lofty leads, tasks, transactions, listings, saved searches and team settings.",
+      "details": "Lofty's MCP server is the best-documented of the real-estate CRMs: intent-shaped tools such as search_leads, manage_transactions, generate_lead_insight and manage_page_seo, over stateless Streamable HTTP. It is the one server in this registry whose tool list was observed directly rather than read from documentation - initialize and tools/list answered anonymously and returned thirty-one tools. Calls still require OAuth 2.0 with PKCE (client registered in Lofty's portal) or an API key presented as a bearer token."
+    },
+    "clientkeeper": {
+      "title": "Client Keeper MCP",
+      "summary": "Connect a Client Keeper CRM to Claude, ChatGPT or Grok with sign-in approval.",
+      "details": "Client Keeper documents its own connector address and a setup guide for AI clients, with access included in a single monthly plan and no separate AI fee. The endpoint advertises crm:read and crm:write scopes. No tool names are published and none could be observed without a grant, so its capability surface is the least known of the CRM group."
+    },
+    "docusign": {
+      "title": "Docusign MCP",
+      "summary": "Create, send and track envelopes, and read agreements, from an AI client.",
+      "details": "Docusign's MCP server is generally available, with a production host and a separate demo host. The published tools cover the envelope lifecycle (create, send, update, remind), recipients, templates, agreement manager reads and workflow triggers. OAuth supports authorisation-code or JWT, but for production custom connectors the account's integration key must be allow-listed by Docusign, and the Workflow Builder and Agreement Manager tools additionally require an IAM subscription."
+    },
+    "zillow": {
+      "title": "Zillow (no published MCP endpoint)",
+      "summary": "Zillow runs an MCP connection behind its own apps but publishes no developer-facing endpoint.",
+      "details": "Zillow states publicly that its ChatGPT app and Claude connector are served by an MCP connection, but it publishes no endpoint, transport, auth scheme or tool list, so nothing here could be probed. Its listing data API (Bridge) remains MLS and partner-gated. The reachable path to Zillow-owned data today is indirect: Follow Up Boss, which Zillow owns, exposes a public MCP server on the zillow.com domain."
+    },
+    "gmail": {
+      "title": "Gmail MCP",
+      "summary": "Search, read, draft, send and label Gmail from an AI client, with thirty tools.",
+      "details": "Google ships a product-specific Gmail MCP server, generally available, with a companion self-hosted variant for clients that cannot run form elicitation. The thirty tools cover threads, messages, drafts, labels and filters, including write operations such as send_message, reply and create_filter. Calling a tool requires OAuth 2.0 from a client registered as an AI-powered agent; the free tier is 5,000 requests per day per project, and the scaled tier becomes billable in 2027."
+    },
+    "outlook-email": {
+      "title": "Outlook Mail MCP (Agent 365)",
+      "summary": "Microsoft's hosted mail tools for reading, sending and searching Outlook mail.",
+      "details": "Microsoft hosts mail tools inside Agent 365 under a tenant-scoped URL, covering create, send, reply, search, update and delete. The server is in preview, limited to Frontier-program tenants, and Microsoft labels this workload server legacy and backward-compatibility-only, pointing new work at the Work IQ MCP surface instead. Because the URL embeds a tenant id, no single fetchable endpoint exists to probe."
+    },
+    "google-calendar": {
+      "title": "Google Calendar MCP",
+      "summary": "List, create, update and respond to events, and suggest meeting times, with nine tools.",
+      "details": "Google's product-specific Calendar MCP server is generally available and exposes nine tools observed directly: list_events, get_event, list_calendars, search_events, create_event, update_event, delete_event, respond_to_event and suggest_time. Tool calls need OAuth 2.0 from an agentic client; the server supports an approval step where the client can present a form."
+    },
+    "outlook-calendar": {
+      "title": "Outlook Calendar MCP (Agent 365)",
+      "summary": "Microsoft's hosted calendar tools for events, meeting times and free/busy schedules.",
+      "details": "The Agent 365 calendar server covers creating, updating, listing and cancelling events, responding to invites, finding meeting times and reading schedules. Like the mail server it is preview-only, restricted to Frontier-program tenants and marked legacy, and its tenant-scoped URL cannot be probed without a tenant id."
+    },
+    "calendly": {
+      "title": "Calendly MCP",
+      "summary": "Read event types, meetings and availability, and create single-use scheduling links.",
+      "details": "Calendly hosts its MCP server at the bare origin rather than a /mcp path and does not support self-hosting. It reports twelve documented tools spanning event types, meetings and invitees, availability schedules and busy times, scheduling links, the current user and contacts. Authorisation is OAuth 2.1 authorization-code with PKCE and dynamic client registration; some tools require Calendly Teams or Notetaker plans."
+    },
+    "slack": {
+      "title": "Slack MCP",
+      "summary": "Slack's hosted MCP server for agents working inside a workspace.",
+      "details": "Slack documents a JSON-RPC server over Streamable HTTP, explicitly without SSE or dynamic client registration. The MCP client must itself be a registered Slack app, either from the Marketplace or internal, and workspace administrators approve MCP integrations. Slack publishes only two tool names for file uploads, so the rest of the tool surface is not public."
+    },
+    "teams": {
+      "title": "Microsoft Teams MCP (Agent 365)",
+      "summary": "Microsoft's hosted Teams tools for chats, channels and messages.",
+      "details": "The Agent 365 Teams server exposes Graph-backed tools for listing and creating chats, posting and replying to channel messages, and listing teams and channels. It is preview-only, tenant-scoped, gated to Frontier-program tenants, and Microsoft describes these workload servers as legacy in favour of Work IQ MCP."
+    },
+    "zoom": {
+      "title": "Zoom MCP",
+      "summary": "Search meetings and recordings, and create or update meetings, from an AI client.",
+      "details": "Zoom hosts a documented MCP server exposing twenty-four tools for meeting search and lifecycle, recordings, meeting assets and a general search tool. OAuth scopes are granted per tool. The ask tool additionally requires Zoom AI Credits. The server is openly documented and used by the major assistant clients."
+    },
+    "google-drive": {
+      "title": "Google Drive MCP",
+      "summary": "Search, read, create and share Drive files, with eighteen tools.",
+      "details": "Google's Drive MCP server is generally available and eighteen tools were observed directly, covering search and recent files, metadata and permissions, reading and downloading content, creating and updating files, revisions, shared drives, sharing, access requests, comment threads and trash. Tool calls require OAuth 2.0 from an agentic client."
+    },
+    "sharepoint": {
+      "title": "SharePoint MCP (Agent 365)",
+      "summary": "Microsoft's hosted SharePoint tools for sites, libraries, files and lists.",
+      "details": "The Agent 365 SharePoint server covers site and sub-site discovery, document libraries, folder children, file and folder metadata, reading and creating small text files, list items, sharing and sensitivity labels. It is preview-only and tenant-scoped, file operations are capped at five megabytes, and Microsoft marks the app-specific SharePoint server legacy."
+    },
+    "dropbox": {
+      "title": "Dropbox MCP",
+      "summary": "Find, read and copy Dropbox files and supported Paper docs from an AI client.",
+      "details": "Dropbox documents its own remote MCP server, currently beta, covering files, folders and supported Paper documents. Only three tool names are published: GetFileMetadata, GetFileContent and Copy. Authorisation is Dropbox OAuth, with dynamic client registration for supported clients and manual app credentials otherwise."
+    },
+    "box": {
+      "title": "Box Model Context Protocol Server",
+      "summary": "Search, read, upload and share Box content, with AI question-answering over files and hubs.",
+      "details": "Box hosts a single MCP endpoint whose protected-resource metadata names it the Box Model Context Protocol Server. The documented tool set spans file and folder discovery, keyword and metadata search, upload and copy, shared links, collaborations and tasks, plus AI question-answering over one file, several files or a hub, and document generation. An administrator must enable Box MCP and create OAuth integration credentials, and some write tools default to off."
+    },
+    "notion": {
+      "title": "Notion MCP",
+      "summary": "Search and update Notion pages and data sources from an AI client.",
+      "details": "Notion hosts a remote MCP server that describes itself as beta in its own metadata. Documented tools cover search and connector search, querying data sources, creating and updating pages, comments and file uploads. Authorisation is OAuth, with bearer MCP tokens without a browser flow available on Business and Enterprise plans; the legacy SSE endpoint retires in February 2027, and the community npm server is no longer actively maintained."
+    },
+    "canva": {
+      "title": "Canva MCP",
+      "summary": "Search, generate, edit and export Canva designs from an AI client.",
+      "details": "Canva's MCP server is generally available with no waitlist and publishes twenty tools for design discovery, generation and export, asset uploads, autofill from brand templates, brand kits, comments, image generation and background removal. Each end user authenticates their own Canva account - there is no organisation or service-account path - the calling app must be registered in Canva's developer portal, and many tools require a paid Canva plan. Its OAuth metadata publishes the full scope list."
+    },
+    "adobe": {
+      "title": "Adobe Experience Manager MCP",
+      "summary": "AEM sites, assets, forms, replication and CDN tools behind Adobe IMS OAuth.",
+      "details": "The only public Adobe MCP endpoint found serves Adobe Experience Manager, with scopes covering sites, assets, folders, forms, brand and security governance, replication, CDN insights, cloud manager and guides. Adobe publishes similar per-product servers for Analytics, Target, Marketo, Workfront and Real-Time CDP, all behind Adobe IMS and organisation entitlements. Scope caveat: the ChatGPT plugin lists Adobe under Marketing and Design, which most likely means Creative Cloud tools such as Express or Photoshop; no Creative Cloud MCP was found, so this entry should not be read as one."
+    },
+    "pedra": {
+      "title": "Pedra MCP",
+      "summary": "Virtual staging, renovation, enhancement and virtual tours from an AI client.",
+      "details": "Pedra documents both a hosted connector and an official local stdio server distributed as @pedra-ai/mcp and authenticated with an API key. The hosted server covers furnishing, emptying and renovating rooms, prompt-driven edits, object removal, enhancement, perspective correction, sky replacement, virtual tours, property and image listing, upload links and social posts. The hosted server exposes more tools than the npm package, usage consumes Pedra credits, and Pedra also ships an official ChatGPT plugin."
+    },
+    "quickstage": {
+      "title": "QuickStage MCP",
+      "summary": "Virtual staging for listing photos through QuickStage's hosted connector.",
+      "details": "QuickStage publishes a connector address and a Claude deep link, with sign-in by QuickStage email and a six-digit code on an OAuth consent screen. Its metadata advertises quickstage:read and quickstage:stage but publishes no tool identifiers, only capability descriptions such as virtually staging a room photo. Usage requires credits, and the vendor describes the connector as newer and less tested than its ChatGPT app, listing Claude, Claude Code and OpenCode as the confirmed clients."
+    }
+  }
+}

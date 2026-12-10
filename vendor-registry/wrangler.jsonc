@@ -1,0 +1,17 @@
+{
+  // Vendor registry for MCP plugin servers.
+  // Database: mlsplugin-vendor-registry (D1, WNAM)
+  // Served at: https://registry.mlsplugin.pro
+  "name": "mlsplugin-vendor-registry",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-11-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mlsplugin-vendor-registry",
+      "database_id": "e2ccd273-085e-4c9e-8e06-97edc31d8f7d"
+    }
+  ],
+  "routes": [{ "pattern": "registry.mlsplugin.pro", "custom_domain": true }],
+  "observability": { "enabled": true }
+}
