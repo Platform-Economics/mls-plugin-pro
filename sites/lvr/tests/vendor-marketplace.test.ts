@@ -31,7 +31,10 @@ const billing=await import('../lib/lvr/vendor-billing');
 const {verifyStripeEvent}=await import('../lib/lvr/stripe-client');
 const {BASELINE_POLICY}=await import('../lib/lvr/policy');
 const admin:Profile={userId:'admin',email:'admin@example.com',displayName:'Admin',role:'admin',memberId:'member-admin',licenseNumber:'license-admin',brokerageId:'office',phone:'+17025550123',phoneVerified:true,contactEmail:'admin@example.com',contactEmailVerified:true,membershipStatus:'active',updatedAt:new Date().toISOString()};
-const key='rk_live_fixtureOnlyNotACredential123456',webhookSecret='whsec_fixtureOnlyNotACredential123456';
+// "test" is deliberate, not cosmetic: the app's validator accepts both forms
+// (/^[sr]k_(test|live)_.../), and a live-shaped fixture trips GitHub push
+// protection on any clone or extraction of this repo.
+const key='rk_test_fixtureOnlyNotACredential123456',webhookSecret='whsec_fixtureOnlyNotACredential123456';
 const capability={key:'contact.create' as const,tool:'vendor_save_contact',fields:[{path:'full_name',source:'client.name' as const},{path:'email',source:'client.email' as const},{path:'idempotencyKey',source:'request.idempotencyKey' as const}]};
 const vendorDraft=()=>({name:'Independent CRM',category:'crm' as const,description:'Fixture vendor',website:'https://vendor.example.com/',mcpEndpoint:'https://vendor.example.com/mcp',status:'approved' as const,capabilities:[capability],monthlyPriceCents:1000});
 const issue=(code:string)=>(error:unknown)=>!!error&&typeof error==='object'&&'code'in error&&error.code===code;
