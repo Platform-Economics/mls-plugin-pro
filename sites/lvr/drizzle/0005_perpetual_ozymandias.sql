@@ -1,1 +1,0 @@
-ALTER TABLE `governance_jobs` ADD `pending_response` text;

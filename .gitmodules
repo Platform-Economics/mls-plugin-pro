@@ -1,0 +1,3 @@
+[submodule "associations/lvr/site"]
+	path = associations/lvr/site
+	url = https://github.com/Platform-Economics/lvr-association.git
