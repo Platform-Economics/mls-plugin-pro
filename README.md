@@ -69,9 +69,9 @@ Association MCP (separate host/key)
 ## Repository layout
 
 ```text
-sites/lvr/                   first association deployment (pending import)
-sites/marketing/             marketplace entry site (planned)
+sites/home/                  platform home site (this repo) — serves mlsplugin.pro
 associations/<mls>/          association context, membership, policy
+associations/<mls>/site/     that association's site, a submodule of its own repo
 vendors/<vendorId>/          vendor settings, MCP servers, pricing
 agents/<agentId>/            agent setup: contracts, identity, status
 integrations/<agentId>/      vendor subscriptions and quantity
@@ -82,6 +82,30 @@ supabase/functions/          association member MCP/API
 schemas/                     agent, vendor, integration, plugin schemas
 docs/                        billing, domains, storage, generation, boundaries
 ```
+
+## Multi-repo structure
+
+This repository is the **platform**, and it owns the home site at `sites/home/`
+(`https://mlsplugin.pro`). Every association deployment is a **separate
+repository**, mounted here as a git submodule so one clone reproduces the whole
+tree at pinned commits:
+
+| Child | Path | Repository |
+|---|---|---|
+| LVR association site | `associations/lvr/site` | `Platform-Economics/lvr-association` |
+
+```bash
+git clone --recurse-submodules https://github.com/Platform-Economics/mls-plugin-pro.git
+# or, in an existing clone:
+git submodule update --init --recursive
+```
+
+Each site deploys itself from its own directory; the parent is never required
+at deploy time. See `associations/lvr/site/DEPLOY.md` for the association
+pipeline and `sites/home/DEPLOY.md` for this one.
+
+Because a submodule pins a commit, **update the pointer deliberately**: change
+and push the child, then commit the new submodule pointer here.
 
 ## Security and boundaries
 
@@ -103,8 +127,9 @@ docs/                        billing, domains, storage, generation, boundaries
 - Real email/SMS delivery still needs a live test with a consenting member.
 - Contract storage routes and the login entitlement read are planned, not implemented.
 - Billing uses HETIBANK's existing Stripe account; association-owned billing is deferred.
-- The LVR website is the first **Association Deployment** and belongs in this repository. Its source
-  is pending import; the domain map is in `docs/DOMAINS-AND-HOSTING.md`.
+- The LVR website is the first **Association Deployment**. It lives in its own repository
+  (`Platform-Economics/lvr-association`) and is mounted here at `associations/lvr/site`.
+- The platform home site at `sites/home` serves `mlsplugin.pro`.
 
 ## Operations
 

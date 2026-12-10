@@ -16,13 +16,17 @@
 
 Current `main` contains:
 
+- `sites/home/` — the platform home site serving `mlsplugin.pro`
+- `associations/lvr/site/` — the LVR site, a **git submodule** of
+  `Platform-Economics/lvr-association`
 - `control-plane/` — Cloudflare Worker, D1 and R2 bindings
 - `supabase/functions/association-mcp/` — member-directory MCP/API
 - `agents/`, `vendors/`, `associations/`, `schemas/`, `docs/`
 
-The LVR website is part of this marketplace repository as the first **Association Deployment**. Its
-source is not on `main` yet; it should be imported under `sites/lvr/` (or an equivalent app path) and
-reviewed before custom-domain wiring.
+Each association deployment is its **own repository**, mounted here as a
+submodule pinned to a commit. The LVR site is the first Association
+Deployment. `git submodule update --init` materialises it; updating the child
+means pushing there and then committing the new pointer here.
 
 ## Hosting rules
 
