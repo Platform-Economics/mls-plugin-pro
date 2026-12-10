@@ -221,7 +221,6 @@ export default function LvrLanding() {
             <p className={styles.subheading}>Control the user experience by adding value from the start of the home search in ChatGPT.</p>
             <div className={styles.heroActions}><a href="#access-heading" className={styles.heroAction}>Get member access</a>{learnButton}</div>
           </div>
-        </section>} />
 
           <div className={styles.accessColumn}>
             <section className={styles.accessCard} aria-labelledby="access-heading">
@@ -252,6 +251,7 @@ export default function LvrLanding() {
             <div className={styles.accessFootnote}><ShieldCheck size={14}/><span>Your identity connects you to the right workspace.</span></div>
             {accessError && <p className={styles.connectionNote} role="status">Access status is unavailable right now. You can still try the verification steps above.</p>}
           </div>
+        </section>} />
 
         <div className={styles.supportingRow} aria-label="What connects with your workspace"><div><UserConnectionIcon/><span>Your agent identity</span></div><span className={styles.supportingDivider}/><div><ShieldCheck size={18} strokeWidth={1.55}/><span>Your authorized listing feed</span></div><span className={styles.supportingDivider}/><div><Link2 size={18} strokeWidth={1.55}/><span>Your client relationships</span></div></div>
       </main>

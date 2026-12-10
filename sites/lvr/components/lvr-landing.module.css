@@ -164,15 +164,25 @@
 .brandEmblem { width: 38px; height: 56px; flex: 0 0 38px; background: #fff url('/lvr-original-brand.webp') 9.05% 50% / 522% auto no-repeat; }
 .brandText { color: #153e7d; font-weight: 800; }
 .main { width: min(1440px, 100%); margin: 0 auto; padding: 22px clamp(16px, 4vw, 58px) 0; }
-.hero { display: flex; max-width: none; min-height: clamp(440px, 44vw, 615px); align-items: center; margin: 0; border-radius: 22px; overflow: hidden; background: linear-gradient(90deg, #fff 0%, #fffffff2 21%, #ffffffbd 34%, #ffffff25 54%, transparent 67%), url('/lvr-home-tour.webp') center / cover no-repeat; }
-.heroCopy { text-align: left; padding: clamp(28px, 5vw, 76px); }
+.hero { display: flex; align-items: center; justify-content: space-between; gap: clamp(20px, 3vw, 52px); max-width: none; min-height: clamp(560px, 50vw, 680px); margin: 0; padding: 0 clamp(18px, 2.6vw, 44px) 0 0; border-radius: 22px; overflow: hidden; background: linear-gradient(90deg, #fff 0%, #fffffff2 18%, #ffffffbd 30%, #ffffff45 44%, #ffffff12 58%, transparent 70%), url('/lvr-home-tour.webp') center / cover no-repeat; }
+.heroCopy { flex: 1 1 auto; min-width: 0; max-width: 660px; text-align: left; padding: clamp(28px, 4vw, 64px); }
 .heroCopy h1 > span { color: #184b98; }
 .subheading { color: #334b69; margin-inline: 0; }
 .heroActions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 26px; }
 .heroAction { display: inline-flex; padding: 13px 20px; border-radius: 8px; color: white; background: #164689; font-size: 15px; font-weight: 650; }
 .heroAction:hover { background: #0f336b; }
-.accessColumn { width: min(100%, 460px); margin: 34px auto 0; padding: 0; }
+.accessColumn { position: relative; z-index: 2; flex: 0 0 auto; width: min(100%, 428px); margin: 0; padding: 0; }
+.accessColumn .accessFootnote { width: fit-content; margin: 14px auto 0; padding: 7px 14px; border-radius: 999px; background: #ffffffe8; }
+.accessColumn .connectionNote { background: #ffffffe8; border-radius: 10px; padding: 10px 12px; }
 .formHeading h2, .success h2 { scroll-margin-top: 100px; }
+@media (max-width: 1180px) {
+  .hero { min-height: 0; }
+  .accessColumn { width: min(100%, 392px); }
+}
+@media (max-width: 900px) {
+  .hero { display: block; padding-right: 0; }
+  .accessColumn { width: min(100%, 460px); margin: 0 auto clamp(24px, 4vw, 40px); }
+}
 @media (max-width: 800px) {
   .hero { display: block; min-height: 0; padding-top: clamp(235px, 59vw, 430px); background: #f0f5fb url('/lvr-home-tour.webp') right top / auto clamp(235px, 59vw, 430px) no-repeat; }
   .heroCopy { background: #f0f5fb; }
